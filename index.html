@@ -19,12 +19,12 @@ button,input{font:inherit}
 button{cursor:pointer}
 header{
  background:linear-gradient(120deg,#102e58,#1769aa);
- color:white;padding:13px 18px;position:sticky;top:0;z-index:10;
+ color:white;padding:12px 18px;position:sticky;top:0;z-index:20;
  box-shadow:0 3px 14px #123b7030
 }
 .head{max-width:1600px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:11px}
-.logo{width:45px;height:45px;border-radius:13px;background:#ffffff22;display:grid;place-items:center;font-size:27px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:43px;height:43px;flex-shrink:0;border-radius:13px;background:#ffffff22;display:grid;place-items:center;font-size:26px}
 h1{font-size:19px;margin:0}
 .subtitle{font-size:11px;opacity:.85;margin-top:2px}
 .header-actions{display:flex;gap:8px;align-items:center}
@@ -42,18 +42,19 @@ main{max-width:1600px;margin:auto;padding:14px}
 .folder-list{padding:9px;display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 190px);overflow:auto}
 .folder-btn{width:100%;display:flex;align-items:center;gap:9px;text-align:left;border:1px solid transparent;background:#f6f9fd;padding:10px;border-radius:9px;color:var(--ink)}
 .folder-btn.selected{background:#e7f1fc;border-color:#9fc4e9;color:var(--blue);font-weight:800}
-.folder-emoji{font-size:22px;width:28px;text-align:center}
+.folder-emoji{font-size:22px;width:28px;text-align:center;flex-shrink:0}
 .folder-info{min-width:0;flex:1}
 .folder-info strong{display:block;font-size:12px;overflow-wrap:anywhere}
 .folder-info small{font-size:10px;color:var(--muted)}
-.folder-admin{display:flex;gap:4px}
-.folder-admin button{border:0;border-radius:6px;padding:4px 6px;background:#e4ebf4;font-size:11px}
+.folder-admin{display:none;gap:4px}
+.admin-mode .folder-admin{display:flex}
+.folder-admin button{border:0;border-radius:6px;padding:5px 6px;background:#e4ebf4;font-size:11px}
 .products-panel{min-height:540px}
 .product-toolbar{padding:10px 12px;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
 .search{width:100%;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:white}
 .product-count{font-size:11px;color:var(--muted);white-space:nowrap}
 .product-grid{padding:11px;display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px}
-.product{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:white;min-width:0;transition:.15s}
+.product{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:white;min-width:0;transition:.15s;cursor:pointer}
 .product:active{transform:scale(.98)}
 .product-photo{width:100%;height:115px;object-fit:cover;display:block;background:#edf2f8}
 .no-photo{height:115px;background:#edf2f8;display:grid;place-items:center;font-size:35px}
@@ -61,8 +62,9 @@ main{max-width:1600px;margin:auto;padding:14px}
 .pname{font-size:13px;font-weight:750;line-height:1.4;min-height:36px;overflow-wrap:anywhere}
 .pprice{font-weight:900;color:var(--green);font-size:15px;margin-top:5px}
 .tap-hint{font-size:10px;color:var(--muted);margin-top:3px}
-.manage-actions{display:flex;gap:5px;margin-top:8px}
-.manage-actions button{flex:1;font-size:10px;padding:6px 3px}
+.manage-actions{display:none;gap:5px;margin-top:8px}
+.admin-mode .manage-actions{display:flex}
+.manage-actions button{flex:1;font-size:10px;padding:7px 3px}
 .btn{border:0;border-radius:8px;padding:9px 12px;font-weight:750}
 .primary{background:var(--blue2);color:white}
 .green{background:var(--green);color:white}
@@ -73,19 +75,16 @@ main{max-width:1600px;margin:auto;padding:14px}
 .admin-mode .add-product{display:inline-block}
 .admin-hint{display:none;background:#fff8df;color:#795b00;padding:8px 12px;font-size:11px}
 .admin-mode .admin-hint{display:block}
-.admin-mode .folder-admin{display:flex}
-.folder-admin{display:none}
-.empty{padding:28px 12px;text-align:center;color:var(--muted);border:1px dashed #c6d3e2;border-radius:10px;margin:10px;font-size:13px}
-.bill-panel{position:sticky;top:78px}
+.bill-panel{position:sticky;top:76px}
 .bill-body{padding:12px}
 .bill-items{max-height:38vh;overflow:auto}
 .cart-row{display:grid;grid-template-columns:1fr auto;gap:7px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
 .cart-name{font-size:13px;font-weight:800}
 .cart-detail{font-size:11px;color:var(--muted);margin-top:3px}
 .qty{display:flex;align-items:center;gap:5px}
-.qty button{width:27px;height:27px;border:1px solid var(--line);background:#edf4fb;color:var(--blue);border-radius:7px;font-weight:900}
+.qty button{width:29px;height:29px;border:1px solid var(--line);background:#edf4fb;color:var(--blue);border-radius:7px;font-weight:900}
 .qty strong{min-width:17px;text-align:center;font-size:12px}
-.remove{border:0;background:#fff0f0;color:var(--red);border-radius:6px;padding:5px 7px}
+.remove{border:0;background:#fff0f0;color:var(--red);border-radius:6px;padding:6px 8px}
 .bill-total{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--line);font-weight:800}
 .bill-total strong{font-size:23px;color:var(--green)}
 .payment{background:#f3f7fc;padding:11px;border-radius:10px;margin-top:8px}
@@ -103,9 +102,10 @@ main{max-width:1600px;margin:auto;padding:14px}
 .bill-actions{display:flex;gap:7px;margin-top:12px}
 .bill-actions button{flex:1}
 .note-text{font-size:10px;color:var(--muted);margin-top:7px}
-.receipt{display:none}
+.empty{padding:25px 12px;text-align:center;color:var(--muted);border:1px dashed #c6d3e2;border-radius:10px;margin:10px;font-size:13px}
 footer{text-align:center;color:#8492a3;font-size:10px;padding:16px}
-.modal{display:none;position:fixed;inset:0;background:#08182bbd;z-index:30;align-items:center;justify-content:center;padding:14px}
+.mobile-cart-bar,.cart-overlay,.bill-close{display:none}
+.modal{display:none;position:fixed;inset:0;background:#08182bbd;z-index:50;align-items:center;justify-content:center;padding:14px}
 .modal.show{display:flex}
 .dialog{width:min(440px,100%);max-height:92vh;overflow:auto;background:white;border-radius:15px;padding:17px}
 .dialog h3{margin:0 0 13px;font-size:17px}
@@ -114,33 +114,81 @@ footer{text-align:center;color:#8492a3;font-size:10px;padding:16px}
 .preview{width:100%;height:140px;object-fit:contain;background:#f1f5f9;border-radius:9px;margin-top:8px;display:none}
 .modal-actions{display:flex;gap:8px;margin-top:15px}
 .modal-actions button{flex:1}
-@media(max-width:950px){
- .pos-layout{grid-template-columns:170px minmax(250px,1fr)}
+.receipt{display:none}
+
+@media(max-width:950px) and (min-width:601px){
+ .pos-layout{grid-template-columns:175px minmax(250px,1fr)}
  .bill-panel{position:static;grid-column:1/-1}
  .bill-items{max-height:260px}
 }
 @media(max-width:600px){
- header{padding:10px}
- h1{font-size:16px}
- .logo{width:39px;height:39px}
- .header-btn{padding:8px;font-size:11px}
- main{padding:9px}
- .top-stats{gap:6px}
- .stat{flex:1;min-width:0;padding:7px 9px}
- .stat b{font-size:15px}
- .stat span{font-size:10px}
- .pos-layout{display:flex;flex-direction:column;gap:9px}
- .folder-panel,.products-panel,.bill-panel{width:100%}
- .folder-list{flex-direction:row;max-height:none;overflow-x:auto;padding:8px}
- .folder-btn{min-width:125px;width:auto;flex-shrink:0}
- .folder-admin{display:none!important}
- .admin-mode .folder-admin{display:flex!important}
- .products-panel{min-height:260px}
+ body{padding-bottom:78px}
+ header{padding:9px 11px}
+ h1{font-size:15px}
+ .subtitle{font-size:9px}
+ .logo{width:37px;height:37px;font-size:22px}
+ .header-actions{gap:5px}
+ .header-btn{padding:8px 9px;font-size:10px}
+ main{padding:8px}
+ .top-stats{gap:5px;margin-bottom:8px}
+ .stat{flex:1;min-width:0;padding:6px 8px;border-radius:8px}
+ .stat b{font-size:14px}
+ .stat span{font-size:9px}
+ .pos-layout{display:flex;flex-direction:column;gap:8px}
+ .folder-panel,.products-panel{width:100%}
+ .folder-panel{border-radius:11px}
+ .folder-panel .panel-head{padding:9px 11px}
+ .folder-list{flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden;padding:8px;gap:7px;scrollbar-width:thin}
+ .folder-btn{min-width:112px;width:112px;min-height:63px;flex-shrink:0;padding:8px;gap:6px}
+ .folder-emoji{font-size:20px;width:23px}
+ .folder-info strong{font-size:11px}
+ .folder-info small{font-size:9px}
+ .folder-admin{flex-direction:column}
+ .folder-admin button{padding:3px;font-size:10px}
+ .products-panel{min-height:250px}
+ .products-panel .panel-head{padding:9px 11px}
+ .product-toolbar{padding:8px;gap:6px}
+ .search{padding:10px;font-size:13px}
+ .product-count{font-size:10px}
  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
- .product-photo,.no-photo{height:105px}
- .bill-panel{position:static}
- .bill-items{max-height:240px}
- .panel-head{padding:10px}
+ .product{border-radius:10px}
+ .product-photo,.no-photo{height:clamp(100px,31vw,145px)}
+ .pbody{padding:8px}
+ .pname{font-size:12px;min-height:33px}
+ .pprice{font-size:14px}
+ .tap-hint{font-size:9px}
+ .manage-actions button{font-size:9px}
+ .bill-panel{
+  display:none;position:fixed;z-index:42;left:0;right:0;bottom:0;top:auto;
+  width:100%;max-height:88dvh;overflow:auto;border-radius:18px 18px 0 0;
+  box-shadow:0 -8px 35px #102e5833;background:#fff
+ }
+ body.cart-open .bill-panel{display:block}
+ body.cart-open .cart-overlay{display:block;position:fixed;inset:0;background:#06172c88;z-index:40}
+ .bill-panel .panel-head{position:sticky;top:0;background:white;z-index:2;padding:12px 14px}
+ .bill-panel .bill-body{padding:12px 14px 24px}
+ .bill-close{display:inline-block}
+ .bill-items{max-height:24vh}
+ .cart-row{padding:9px 0}
+ .qty button{width:31px;height:31px}
+ .mobile-cart-bar{
+  display:flex;position:fixed;z-index:35;bottom:0;left:0;right:0;
+  padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 18px #123b7018;
+  align-items:center;gap:10px
+ }
+ .mobile-cart-button{
+  flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  border:0;border-radius:11px;background:linear-gradient(110deg,#123b70,#1769aa);
+  color:white;padding:12px 14px;font-weight:800;min-height:48px
+ }
+ .mobile-cart-button span{font-size:12px}
+ .mobile-cart-button strong{font-size:16px}
+ .mobile-cart-button .cart-count{
+  background:#ffffff25;border-radius:20px;padding:4px 9px;font-size:11px
+ }
+ .cart-overlay{display:none}
+ footer{padding:10px 5px 18px}
 }
 @media print{
  @page{size:80mm auto;margin:4mm}
@@ -183,18 +231,15 @@ footer{text-align:center;color:#8492a3;font-size:10px;padding:16px}
  </div>
 
  <div class="pos-layout">
-
-  <!-- FOLDERS -->
   <section class="panel folder-panel">
    <div class="panel-head">
     <h2>📁 सामानका फोल्डर</h2>
-    <button class="btn soft small-btn add-product" id="addFolderBtn">＋</button>
+    <button class="btn soft small-btn add-product" id="addFolderBtn">＋ फोल्डर</button>
    </div>
    <div class="admin-hint">व्यवस्थापन मोड सक्रिय छ</div>
    <div class="folder-list" id="folderList"></div>
   </section>
 
-  <!-- PRODUCTS -->
   <section class="panel products-panel">
    <div class="panel-head">
     <h2 id="productHeading">🛒 सामान छान्नुहोस्</h2>
@@ -207,15 +252,17 @@ footer{text-align:center;color:#8492a3;font-size:10px;padding:16px}
    <div id="productGrid" class="product-grid"></div>
   </section>
 
-  <!-- BILL -->
-  <section class="panel bill-panel">
+  <section class="panel bill-panel" id="billPanel">
    <div class="panel-head">
     <h2>🧾 ग्राहकको बिल</h2>
-    <button class="btn danger small-btn" id="clearBillBtn">खाली</button>
+    <div style="display:flex;gap:6px">
+     <button class="btn soft small-btn bill-close" id="billCloseBtn">बन्द ✕</button>
+     <button class="btn danger small-btn" id="clearBillBtn">खाली</button>
+    </div>
    </div>
    <div class="bill-body">
     <div id="cartItems" class="bill-items"></div>
-    <div id="cartEmpty" class="empty">सामान छान्न माथिको फोल्डरबाट सामानमा छुनुहोस्।</div>
+    <div id="cartEmpty" class="empty">सामान छान्न फोल्डरबाट सामानमा छुनुहोस्।</div>
 
     <div class="bill-total">
      <span>जम्मा रकम</span>
@@ -245,17 +292,25 @@ footer{text-align:center;color:#8492a3;font-size:10px;padding:16px}
     <div class="note-text">नयाँ बिल थिच्दा हालको बिल खाली हुनेछ। प्रिन्ट गर्न पहिले पूरा रकम प्राप्त भएको हुनुपर्छ।</div>
    </div>
   </section>
-
  </div>
+
  <div class="note-text" style="padding:10px 2px">
   सामान, फोल्डर र फोटो यही ब्राउजरको डिभाइसमा सुरक्षित हुन्छन्। ब्राउजरको डाटा मेटाउँदा हराउन सक्छ।
  </div>
 </main>
 
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="mobile-cart-bar">
+ <button class="mobile-cart-button" id="openCartBtn">
+  <span>🧾 बिल हेर्नुहोस्</span>
+  <span class="cart-count" id="mobileCartCount">० थान</span>
+  <strong id="mobileCartTotal">रु. ०</strong>
+ </button>
+</div>
+
 <footer>पदम तुलसी आशिका पसल · Professional POS System</footer>
 <div id="receipt" class="receipt"></div>
 
-<!-- FOLDER MODAL -->
 <div class="modal" id="folderModal">
  <div class="dialog">
   <h3 id="folderModalTitle">नयाँ फोल्डर</h3>
@@ -270,7 +325,6 @@ footer{text-align:center;color:#8492a3;font-size:10px;padding:16px}
  </div>
 </div>
 
-<!-- PRODUCT MODAL -->
 <div class="modal" id="productModal">
  <div class="dialog">
   <h3 id="productModalTitle">नयाँ सामान</h3>
@@ -386,9 +440,7 @@ async function seed(){
 async function refresh(){
  const [fs,ps]=await Promise.all([all("folders"),all("products")]);
 
- if(currentFolderId===null && fs.length){
-  currentFolderId=fs[0].id;
- }
+ if(currentFolderId===null && fs.length)currentFolderId=fs[0].id;
  if(!fs.some(f=>f.id===currentFolderId)){
   currentFolderId=fs.length?fs[0].id:null;
  }
@@ -440,7 +492,7 @@ function renderProducts(fs,ps){
    <div class="pbody">
     <div class="pname">${escapeHTML(p.name)}</div>
     <div class="pprice">${money(p.price)}</div>
-    <div class="tap-hint">${adminMode?"व्यवस्थापन मोड":"छुनुहोस् — बिलमा थपिन्छ"}</div>
+    <div class="tap-hint">${adminMode?"व्यवस्थापन मोड":"＋ बिलमा थप्नुहोस्"}</div>
     ${adminMode?`
      <div class="manage-actions">
       <button class="btn soft" data-edit-product="${p.id}">✏️ सम्पादन</button>
@@ -500,21 +552,28 @@ function renderCart(){
 
  $("noteRemainder").textContent=remaining?
   "१० रुपैयाँभन्दा कम बाँकी: "+money(remaining):"";
+
+ $("mobileCartCount").textContent=nep(count)+" थान";
+ $("mobileCartTotal").textContent=money(total);
 }
 
 function addToCart(p){
  if(adminMode)return;
  const old=cart.find(x=>x.productId===p.id);
- if(old){
-  old.qty++;
- }else{
-  cart.push({
-   productId:p.id,name:p.name,
-   price:Number(p.price),qty:1
-  });
- }
+ if(old)old.qty++;
+ else cart.push({productId:p.id,name:p.name,price:Number(p.price),qty:1});
  renderCart();
 }
+
+function openCart(){
+ document.body.classList.add("cart-open");
+}
+function closeCart(){
+ document.body.classList.remove("cart-open");
+}
+$("openCartBtn").onclick=openCart;
+$("billCloseBtn").onclick=closeCart;
+$("cartOverlay").onclick=closeCart;
 
 function openModal(id){$(id).classList.add("show")}
 function closeModal(id){$(id).classList.remove("show")}
@@ -601,6 +660,7 @@ $("productGrid").onclick=async e=>{
   selectedPhoto=p.photo||null;
   $("photoPreview").src=p.photo||"";
   $("photoPreview").style.display=p.photo?"block":"none";
+  $("productPhoto").value="";
   $("productModalTitle").textContent="सामान सम्पादन";
   openModal("productModal");
   return;
@@ -694,9 +754,8 @@ $("saveProductBtn").onclick=async()=>{
  }
 
  let old=null;
- if(editingProductId){
-  old=(await all("products")).find(p=>p.id===editingProductId);
- }
+ if(editingProductId)old=(await all("products")).find(p=>p.id===editingProductId);
+
  const photo=selectedPhoto||(old&&old.photo)||"";
  if(!photo){
   alert("सामानको फोटो छान्नुहोस्।");
@@ -712,9 +771,9 @@ $("saveProductBtn").onclick=async()=>{
  if(old)await put("products",obj);
  else await add("products",obj);
 
- /* बिलमा पहिलेदेखि रहेको सामानको नाम र मूल्य पनि अद्यावधिक */
- cart=cart.map(c=>c.productId===obj.id?
-  {...c,name,price}:c);
+ if(old){
+  cart=cart.map(c=>c.productId===old.id?{...c,name,price}:c);
+ }
 
  closeModal("productModal");
  resetProductForm();
@@ -745,13 +804,16 @@ function clearBill(){
  $("receipt").innerHTML="";
  renderCart();
 }
+
 $("clearBillBtn").onclick=()=>{
  if(!cart.length&&!$("cashReceived").value)return;
  if(confirm("पूरै बिल खाली गर्ने हो?"))clearBill();
 };
+
 $("completeBillBtn").onclick=()=>{
  if(cart.length&&!confirm("हालको बिल सकिएर नयाँ बिल सुरु गर्ने हो?"))return;
  clearBill();
+ closeCart();
 };
 
 $("printBillBtn").onclick=()=>{
@@ -816,6 +878,10 @@ document.querySelectorAll(".modal").forEach(m=>{
  m.addEventListener("click",e=>{
   if(e.target===m)closeModal(m.id);
  });
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeCart();
 });
 
 (async()=>{
