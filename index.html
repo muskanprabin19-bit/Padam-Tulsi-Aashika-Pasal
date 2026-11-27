@@ -17,6 +17,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Devanagari",sans-serif}
 button,input{font:inherit}
 button{cursor:pointer}
+
 header{
  background:linear-gradient(120deg,#102e58,#1769aa);
  color:white;padding:12px 18px;position:sticky;top:0;z-index:20;
@@ -30,15 +31,34 @@ h1{font-size:19px;margin:0}
 .header-actions{display:flex;gap:8px;align-items:center}
 .header-btn{border:1px solid #ffffff55;background:#ffffff18;color:white;border-radius:9px;padding:9px 12px;font-weight:700}
 .header-btn.active{background:#fff;color:var(--blue)}
+
 main{max-width:1600px;margin:auto;padding:14px}
 .top-stats{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
 .stat{background:white;border:1px solid var(--line);border-radius:10px;padding:8px 13px;min-width:105px}
 .stat b{display:block;font-size:17px;color:var(--blue)}
 .stat span{font-size:11px;color:var(--muted)}
-.pos-layout{display:grid;grid-template-columns:205px minmax(300px,1fr) minmax(310px,390px);gap:12px;align-items:start}
+
+/* मुख्य POS कार्यक्षेत्र */
+.pos-viewport{
+ width:100%;
+ overflow-x:auto;
+ overflow-y:hidden;
+ -webkit-overflow-scrolling:touch;
+ scrollbar-width:thin;
+ scrollbar-color:#8ca9c8 #e2eaf3;
+ border-radius:13px;
+}
+.pos-layout{
+ display:grid;
+ grid-template-columns:205px minmax(300px,1fr) minmax(310px,390px);
+ gap:12px;
+ align-items:start;
+ width:100%;
+}
 .panel{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0}
 .panel-head{padding:12px 13px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
 .panel-head h2{font-size:15px;margin:0}
+
 .folder-list{padding:9px;display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 190px);overflow:auto}
 .folder-btn{width:100%;display:flex;align-items:center;gap:9px;text-align:left;border:1px solid transparent;background:#f6f9fd;padding:10px;border-radius:9px;color:var(--ink)}
 .folder-btn.selected{background:#e7f1fc;border-color:#9fc4e9;color:var(--blue);font-weight:800}
@@ -49,6 +69,7 @@ main{max-width:1600px;margin:auto;padding:14px}
 .folder-admin{display:none;gap:4px}
 .admin-mode .folder-admin{display:flex}
 .folder-admin button{border:0;border-radius:6px;padding:5px 6px;background:#e4ebf4;font-size:11px}
+
 .products-panel{min-height:540px}
 .product-toolbar{padding:10px 12px;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
 .search{width:100%;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:white}
@@ -65,6 +86,7 @@ main{max-width:1600px;margin:auto;padding:14px}
 .manage-actions{display:none;gap:5px;margin-top:8px}
 .admin-mode .manage-actions{display:flex}
 .manage-actions button{flex:1;font-size:10px;padding:7px 3px}
+
 .btn{border:0;border-radius:8px;padding:9px 12px;font-weight:750}
 .primary{background:var(--blue2);color:white}
 .green{background:var(--green);color:white}
@@ -75,6 +97,8 @@ main{max-width:1600px;margin:auto;padding:14px}
 .admin-mode .add-product{display:inline-block}
 .admin-hint{display:none;background:#fff8df;color:#795b00;padding:8px 12px;font-size:11px}
 .admin-mode .admin-hint{display:block}
+
+/* बिल सधैँ देखिने */
 .bill-panel{position:sticky;top:76px}
 .bill-body{padding:12px}
 .bill-items{max-height:38vh;overflow:auto}
@@ -104,7 +128,10 @@ main{max-width:1600px;margin:auto;padding:14px}
 .note-text{font-size:10px;color:var(--muted);margin-top:7px}
 .empty{padding:25px 12px;text-align:center;color:var(--muted);border:1px dashed #c6d3e2;border-radius:10px;margin:10px;font-size:13px}
 footer{text-align:center;color:#8492a3;font-size:10px;padding:16px}
-.mobile-cart-bar,.cart-overlay,.bill-close{display:none}
+
+/* पुरानो मोबाइल कार्ट बटन अब प्रयोग हुँदैन */
+.mobile-cart-bar,.cart-overlay,.bill-close{display:none!important}
+
 .modal{display:none;position:fixed;inset:0;background:#08182bbd;z-index:50;align-items:center;justify-content:center;padding:14px}
 .modal.show{display:flex}
 .dialog{width:min(440px,100%);max-height:92vh;overflow:auto;background:white;border-radius:15px;padding:17px}
@@ -116,13 +143,25 @@ footer{text-align:center;color:#8492a3;font-size:10px;padding:16px}
 .modal-actions button{flex:1}
 .receipt{display:none}
 
-@media(max-width:950px) and (min-width:601px){
- .pos-layout{grid-template-columns:175px minmax(250px,1fr)}
- .bill-panel{position:static;grid-column:1/-1}
- .bill-items{max-height:260px}
+/* सानो कम्प्युटर र ट्याब्लेट */
+@media(max-width:1100px){
+ main{padding:10px}
+ .pos-viewport{padding-bottom:5px}
+ .pos-layout{
+  width:900px;
+  min-width:900px;
+  grid-template-columns:170px 390px 320px;
+  gap:10px;
+ }
+ .folder-list{max-height:calc(100vh - 180px)}
+ .products-panel{min-height:540px}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bill-panel{position:static}
+ .bill-items{max-height:32vh}
 }
+
+/* मोबाइल */
 @media(max-width:600px){
- body{padding-bottom:78px}
  header{padding:9px 11px}
  h1{font-size:15px}
  .subtitle{font-size:9px}
@@ -134,62 +173,93 @@ footer{text-align:center;color:#8492a3;font-size:10px;padding:16px}
  .stat{flex:1;min-width:0;padding:6px 8px;border-radius:8px}
  .stat b{font-size:14px}
  .stat span{font-size:9px}
- .pos-layout{display:flex;flex-direction:column;gap:8px}
- .folder-panel,.products-panel{width:100%}
- .folder-panel{border-radius:11px}
- .folder-panel .panel-head{padding:9px 11px}
- .folder-list{flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden;padding:8px;gap:7px;scrollbar-width:thin}
- .folder-btn{min-width:112px;width:112px;min-height:63px;flex-shrink:0;padding:8px;gap:6px}
+
+ /* तीनवटै प्यानल एउटै लाइनमा */
+ .pos-viewport{
+  overflow-x:auto;
+  overflow-y:hidden;
+  width:100%;
+  border-radius:11px;
+  scroll-behavior:smooth;
+  touch-action:pan-x pan-y;
+ }
+ .pos-layout{
+  width:900px;
+  min-width:900px;
+  grid-template-columns:170px 390px 320px;
+  gap:10px;
+  align-items:start;
+ }
+ .panel{border-radius:11px}
+ .panel-head{padding:10px}
+ .panel-head h2{font-size:14px}
+
+ /* फोल्डर प्यानल */
+ .folder-list{
+  display:flex;
+  flex-direction:column;
+  max-height:calc(100dvh - 190px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:8px;
+  gap:6px;
+ }
+ .folder-btn{
+  width:100%;
+  min-width:0;
+  min-height:55px;
+  padding:8px;
+  gap:6px;
+ }
  .folder-emoji{font-size:20px;width:23px}
  .folder-info strong{font-size:11px}
  .folder-info small{font-size:9px}
  .folder-admin{flex-direction:column}
  .folder-admin button{padding:3px;font-size:10px}
- .products-panel{min-height:250px}
- .products-panel .panel-head{padding:9px 11px}
+
+ /* सामान प्यानल */
+ .products-panel{min-height:540px}
  .product-toolbar{padding:8px;gap:6px}
  .search{padding:10px;font-size:13px}
  .product-count{font-size:10px}
  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
  .product{border-radius:10px}
- .product-photo,.no-photo{height:clamp(100px,31vw,145px)}
+ .product-photo,.no-photo{height:125px}
  .pbody{padding:8px}
  .pname{font-size:12px;min-height:33px}
  .pprice{font-size:14px}
  .tap-hint{font-size:9px}
  .manage-actions button{font-size:9px}
+
+ /* बिल प्यानल */
  .bill-panel{
-  display:none;position:fixed;z-index:42;left:0;right:0;bottom:0;top:auto;
-  width:100%;max-height:88dvh;overflow:auto;border-radius:18px 18px 0 0;
-  box-shadow:0 -8px 35px #102e5833;background:#fff
+  display:block!important;
+  position:static;
+  width:320px;
+  max-height:none;
+  overflow:hidden;
+  box-shadow:none;
+  border-radius:11px;
  }
- body.cart-open .bill-panel{display:block}
- body.cart-open .cart-overlay{display:block;position:fixed;inset:0;background:#06172c88;z-index:40}
- .bill-panel .panel-head{position:sticky;top:0;background:white;z-index:2;padding:12px 14px}
- .bill-panel .bill-body{padding:12px 14px 24px}
- .bill-close{display:inline-block}
- .bill-items{max-height:24vh}
+ .bill-panel .panel-head{position:static;background:white;padding:10px}
+ .bill-panel .bill-body{padding:10px}
+ .bill-items{max-height:30vh}
  .cart-row{padding:9px 0}
- .qty button{width:31px;height:31px}
- .mobile-cart-bar{
-  display:flex;position:fixed;z-index:35;bottom:0;left:0;right:0;
-  padding:9px 12px calc(9px + env(safe-area-inset-bottom));
-  background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 18px #123b7018;
-  align-items:center;gap:10px
- }
- .mobile-cart-button{
-  flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  border:0;border-radius:11px;background:linear-gradient(110deg,#123b70,#1769aa);
-  color:white;padding:12px 14px;font-weight:800;min-height:48px
- }
- .mobile-cart-button span{font-size:12px}
- .mobile-cart-button strong{font-size:16px}
- .mobile-cart-button .cart-count{
-  background:#ffffff25;border-radius:20px;padding:4px 9px;font-size:11px
- }
- .cart-overlay{display:none}
+ .qty button{width:30px;height:30px}
+ .bill-total{padding:10px 0}
+ .bill-total strong{font-size:20px}
+ .payment{padding:9px}
+ .payment input{padding:10px;font-size:15px}
+ .change{padding:9px}
+ .change strong{font-size:21px}
+ .notes-title{margin:10px 0 6px}
+ .notes-grid{gap:4px}
+ .note-item{padding:6px 2px}
+ .note-item b{font-size:14px}
+ .bill-actions button{font-size:11px;padding:9px 5px}
  footer{padding:10px 5px 18px}
 }
+
 @media print{
  @page{size:80mm auto;margin:4mm}
  body *{visibility:hidden!important}
@@ -230,83 +300,75 @@ footer{text-align:center;color:#8492a3;font-size:10px;padding:16px}
   <div class="stat"><b id="cartCount">०</b><span>बिलका थान</span></div>
  </div>
 
- <div class="pos-layout">
-  <section class="panel folder-panel">
-   <div class="panel-head">
-    <h2>📁 सामानका फोल्डर</h2>
-    <button class="btn soft small-btn add-product" id="addFolderBtn">＋ फोल्डर</button>
-   </div>
-   <div class="admin-hint">व्यवस्थापन मोड सक्रिय छ</div>
-   <div class="folder-list" id="folderList"></div>
-  </section>
-
-  <section class="panel products-panel">
-   <div class="panel-head">
-    <h2 id="productHeading">🛒 सामान छान्नुहोस्</h2>
-    <button class="btn primary small-btn add-product" id="addProductBtn">＋ सामान</button>
-   </div>
-   <div class="product-toolbar">
-    <input class="search" id="productSearch" placeholder="🔎 सामान खोज्नुहोस्...">
-    <span class="product-count" id="visibleCount"></span>
-   </div>
-   <div id="productGrid" class="product-grid"></div>
-  </section>
-
-  <section class="panel bill-panel" id="billPanel">
-   <div class="panel-head">
-    <h2>🧾 ग्राहकको बिल</h2>
-    <div style="display:flex;gap:6px">
-     <button class="btn soft small-btn bill-close" id="billCloseBtn">बन्द ✕</button>
-     <button class="btn danger small-btn" id="clearBillBtn">खाली</button>
+ <div class="pos-viewport">
+  <div class="pos-layout">
+   <section class="panel folder-panel">
+    <div class="panel-head">
+     <h2>📁 सामानका फोल्डर</h2>
+     <button class="btn soft small-btn add-product" id="addFolderBtn">＋</button>
     </div>
-   </div>
-   <div class="bill-body">
-    <div id="cartItems" class="bill-items"></div>
-    <div id="cartEmpty" class="empty">सामान छान्न फोल्डरबाट सामानमा छुनुहोस्।</div>
+    <div class="admin-hint">व्यवस्थापन मोड सक्रिय छ</div>
+    <div class="folder-list" id="folderList"></div>
+   </section>
 
-    <div class="bill-total">
-     <span>जम्मा रकम</span>
-     <strong id="grandTotal">रु. ०</strong>
+   <section class="panel products-panel">
+    <div class="panel-head">
+     <h2 id="productHeading">🛒 सामान छान्नुहोस्</h2>
+     <button class="btn primary small-btn add-product" id="addProductBtn">＋ सामान</button>
     </div>
-
-    <div class="payment">
-     <label for="cashReceived">💵 ग्राहकले दिएको रकम (रु.)</label>
-     <input id="cashReceived" type="number" min="0" step="1" placeholder="उदाहरण: १०००">
+    <div class="product-toolbar">
+     <input class="search" id="productSearch" placeholder="🔎 सामान खोज्नुहोस्...">
+     <span class="product-count" id="visibleCount"></span>
     </div>
+    <div id="productGrid" class="product-grid"></div>
+   </section>
 
-    <div class="change">
-     <small>ग्राहकलाई फिर्ता दिनुपर्ने रकम</small>
-     <strong id="changeAmount">रु. ०</strong>
-     <div class="note-text" id="changeStatus">बिलमा सामान थप्नुहोस्।</div>
+   <section class="panel bill-panel" id="billPanel">
+    <div class="panel-head">
+     <h2>🧾 ग्राहकको बिल</h2>
+     <div style="display:flex;gap:6px">
+      <button class="btn danger small-btn" id="clearBillBtn">खाली</button>
+     </div>
     </div>
-    <div class="due" id="dueBox" style="display:none"></div>
+    <div class="bill-body">
+     <div id="cartItems" class="bill-items"></div>
+     <div id="cartEmpty" class="empty">सामान छान्न फोल्डरबाट सामानमा छुनुहोस्।</div>
 
-    <div class="notes-title">💴 फिर्ता दिने नोटको हिसाब</div>
-    <div class="notes-grid" id="notesGrid"></div>
-    <div class="note-text" id="noteRemainder"></div>
+     <div class="bill-total">
+      <span>जम्मा रकम</span>
+      <strong id="grandTotal">रु. ०</strong>
+     </div>
 
-    <div class="bill-actions">
-     <button class="btn primary" id="printBillBtn">🖨️ प्रिन्ट</button>
-     <button class="btn green" id="completeBillBtn">✓ नयाँ बिल</button>
+     <div class="payment">
+      <label for="cashReceived">💵 ग्राहकले दिएको रकम (रु.)</label>
+      <input id="cashReceived" type="number" min="0" step="1" placeholder="उदाहरण: १०००">
+     </div>
+
+     <div class="change">
+      <small>ग्राहकलाई फिर्ता दिनुपर्ने रकम</small>
+      <strong id="changeAmount">रु. ०</strong>
+      <div class="note-text" id="changeStatus">बिलमा सामान थप्नुहोस्।</div>
+     </div>
+     <div class="due" id="dueBox" style="display:none"></div>
+
+     <div class="notes-title">💴 फिर्ता दिने नोटको हिसाब</div>
+     <div class="notes-grid" id="notesGrid"></div>
+     <div class="note-text" id="noteRemainder"></div>
+
+     <div class="bill-actions">
+      <button class="btn primary" id="printBillBtn">🖨️ प्रिन्ट</button>
+      <button class="btn green" id="completeBillBtn">✓ नयाँ बिल</button>
+     </div>
+     <div class="note-text">नयाँ बिल थिच्दा हालको बिल खाली हुनेछ। प्रिन्ट गर्न पहिले पूरा रकम प्राप्त भएको हुनुपर्छ।</div>
     </div>
-    <div class="note-text">नयाँ बिल थिच्दा हालको बिल खाली हुनेछ। प्रिन्ट गर्न पहिले पूरा रकम प्राप्त भएको हुनुपर्छ।</div>
-   </div>
-  </section>
+   </section>
+  </div>
  </div>
 
  <div class="note-text" style="padding:10px 2px">
   सामान, फोल्डर र फोटो यही ब्राउजरको डिभाइसमा सुरक्षित हुन्छन्। ब्राउजरको डाटा मेटाउँदा हराउन सक्छ।
  </div>
 </main>
-
-<div class="cart-overlay" id="cartOverlay"></div>
-<div class="mobile-cart-bar">
- <button class="mobile-cart-button" id="openCartBtn">
-  <span>🧾 बिल हेर्नुहोस्</span>
-  <span class="cart-count" id="mobileCartCount">० थान</span>
-  <strong id="mobileCartTotal">रु. ०</strong>
- </button>
-</div>
 
 <footer>पदम तुलसी आशिका पसल · Professional POS System</footer>
 <div id="receipt" class="receipt"></div>
@@ -345,7 +407,6 @@ footer{text-align:center;color:#8492a3;font-size:10px;padding:16px}
 <script>
 "use strict";
 
-/* पुरानै डाटाबेस र Version सुरक्षित */
 const DB_NAME="padam_tulsi_aashika_pos";
 const DB_VERSION=1;
 
@@ -552,9 +613,6 @@ function renderCart(){
 
  $("noteRemainder").textContent=remaining?
   "१० रुपैयाँभन्दा कम बाँकी: "+money(remaining):"";
-
- $("mobileCartCount").textContent=nep(count)+" थान";
- $("mobileCartTotal").textContent=money(total);
 }
 
 function addToCart(p){
@@ -564,16 +622,6 @@ function addToCart(p){
  else cart.push({productId:p.id,name:p.name,price:Number(p.price),qty:1});
  renderCart();
 }
-
-function openCart(){
- document.body.classList.add("cart-open");
-}
-function closeCart(){
- document.body.classList.remove("cart-open");
-}
-$("openCartBtn").onclick=openCart;
-$("billCloseBtn").onclick=closeCart;
-$("cartOverlay").onclick=closeCart;
 
 function openModal(id){$(id).classList.add("show")}
 function closeModal(id){$(id).classList.remove("show")}
@@ -813,7 +861,6 @@ $("clearBillBtn").onclick=()=>{
 $("completeBillBtn").onclick=()=>{
  if(cart.length&&!confirm("हालको बिल सकिएर नयाँ बिल सुरु गर्ने हो?"))return;
  clearBill();
- closeCart();
 };
 
 $("printBillBtn").onclick=()=>{
@@ -881,7 +928,9 @@ document.querySelectorAll(".modal").forEach(m=>{
 });
 
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeCart();
+ if(e.key==="Escape"){
+  document.querySelectorAll(".modal.show").forEach(m=>closeModal(m.id));
+ }
 });
 
 (async()=>{
