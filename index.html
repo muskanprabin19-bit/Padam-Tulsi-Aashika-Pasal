@@ -1,4 +1,4 @@
- 
+
 <!DOCTYPE html>
 <html lang="ne">
 <head>
@@ -9,268 +9,378 @@
 
 <style>
 :root{
- --blue:#123b70;--blue2:#1769aa;--bg:#edf2f8;
- --ink:#172638;--muted:#718096;--line:#dce5ef;
- --green:#13834b;--red:#c93636;--white:#fff;
+ --blue:#123b70;
+ --blue2:#1769aa;
+ --blue3:#eaf3ff;
+ --bg:#eef2f7;
+ --white:#fff;
+ --ink:#172638;
+ --muted:#718096;
+ --line:#dce5ef;
+ --green:#159653;
+ --red:#d33c3c;
+ --shadow:0 2px 10px rgba(25,55,90,.07);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Devanagari",sans-serif}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font-family:system-ui,"Noto Sans Devanagari",sans-serif
+}
 button,input{font:inherit}
 button{cursor:pointer}
 
+/* TOP HEADER */
 header{
- background:linear-gradient(120deg,#102e58,#1769aa);
- color:white;padding:12px 18px;position:sticky;top:0;z-index:20;
- box-shadow:0 3px 14px #123b7030
+ background:linear-gradient(110deg,#102d55,#145c9b);
+ color:white;padding:11px 18px;
+ position:sticky;top:0;z-index:30;
+ box-shadow:0 3px 14px #102d5530
 }
-.head{max-width:1600px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}
-.logo{width:43px;height:43px;flex-shrink:0;border-radius:13px;background:#ffffff22;display:grid;place-items:center;font-size:26px}
-h1{font-size:19px;margin:0}
-.subtitle{font-size:11px;opacity:.85;margin-top:2px}
-.header-actions{display:flex;gap:8px;align-items:center}
-.header-btn{border:1px solid #ffffff55;background:#ffffff18;color:white;border-radius:9px;padding:9px 12px;font-weight:700}
-.header-btn.active{background:#fff;color:var(--blue)}
+.head{
+ max-width:1800px;margin:auto;
+ display:flex;align-items:center;
+ justify-content:space-between;gap:15px
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+ width:45px;height:45px;flex-shrink:0;
+ display:grid;place-items:center;
+ background:#ffffff20;border:1px solid #ffffff30;
+ border-radius:12px;font-size:26px
+}
+h1{font-size:19px;margin:0;font-weight:850}
+.subtitle{font-size:10px;opacity:.85;margin-top:3px;letter-spacing:.3px}
+.header-actions{display:flex;align-items:center;gap:8px}
+.header-btn{
+ border:1px solid #ffffff55;background:#ffffff17;
+ color:white;border-radius:8px;padding:9px 13px;
+ font-size:12px;font-weight:800
+}
+.header-btn.active{background:white;color:var(--blue)}
 
-main{max-width:1600px;margin:auto;padding:14px}
-.top-stats{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
-.stat{background:white;border:1px solid var(--line);border-radius:10px;padding:8px 13px;min-width:105px}
-.stat b{display:block;font-size:17px;color:var(--blue)}
-.stat span{font-size:11px;color:var(--muted)}
+/* MAIN */
+main{max-width:1800px;margin:auto;padding:13px 14px}
+.top-stats{
+ display:flex;gap:9px;flex-wrap:wrap;margin-bottom:11px
+}
+.stat{
+ background:white;border:1px solid var(--line);
+ border-radius:9px;padding:7px 13px;min-width:105px;
+ box-shadow:var(--shadow)
+}
+.stat b{display:block;color:var(--blue);font-size:16px}
+.stat span{font-size:10px;color:var(--muted)}
 
-/* मुख्य POS कार्यक्षेत्र */
+/* FOODICS STYLE WORKSPACE */
 .pos-viewport{
- width:100%;
- overflow-x:auto;
- overflow-y:hidden;
+ width:100%;overflow-x:auto;overflow-y:hidden;
  -webkit-overflow-scrolling:touch;
  scrollbar-width:thin;
- scrollbar-color:#8ca9c8 #e2eaf3;
- border-radius:13px;
+ scrollbar-color:#9bb4d0 #e4ebf3;
+ border-radius:13px
 }
 .pos-layout{
  display:grid;
- grid-template-columns:205px minmax(300px,1fr) minmax(310px,390px);
- gap:12px;
- align-items:start;
- width:100%;
+ grid-template-columns:300px minmax(400px,1fr) 360px;
+ gap:11px;align-items:start;width:100%;
 }
-.panel{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0}
-.panel-head{padding:12px 13px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
-.panel-head h2{font-size:15px;margin:0}
+.panel{
+ background:white;border:1px solid var(--line);
+ border-radius:12px;overflow:hidden;min-width:0;
+ box-shadow:var(--shadow)
+}
+.panel-head{
+ min-height:49px;padding:10px 12px;
+ border-bottom:1px solid var(--line);
+ display:flex;align-items:center;
+ justify-content:space-between;gap:8px;
+ background:#fff
+}
+.panel-head h2{font-size:14px;margin:0;font-weight:850}
 
-.folder-list{padding:9px;display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 190px);overflow:auto}
-.folder-btn{width:100%;display:flex;align-items:center;gap:9px;text-align:left;border:1px solid transparent;background:#f6f9fd;padding:10px;border-radius:9px;color:var(--ink)}
-.folder-btn.selected{background:#e7f1fc;border-color:#9fc4e9;color:var(--blue);font-weight:800}
-.folder-emoji{font-size:22px;width:28px;text-align:center;flex-shrink:0}
-.folder-info{min-width:0;flex:1}
-.folder-info strong{display:block;font-size:12px;overflow-wrap:anywhere}
-.folder-info small{font-size:10px;color:var(--muted)}
-.folder-admin{display:none;gap:4px}
-.admin-mode .folder-admin{display:flex}
-.folder-admin button{border:0;border-radius:6px;padding:5px 6px;background:#e4ebf4;font-size:11px}
+/* FOLDER PANEL - FIVE PER ROW */
+.folder-panel{min-height:590px}
+.folder-list{
+ padding:10px;
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:7px;
+ max-height:calc(100vh - 180px);
+ overflow-y:auto;
+ align-content:start
+}
+.folder-btn{
+ min-width:0;min-height:76px;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ gap:4px;text-align:center;
+ border:1px solid #e5ebf3;
+ background:#f7f9fc;border-radius:9px;
+ padding:6px 3px;color:var(--ink);
+ position:relative
+}
+.folder-btn.selected{
+ background:#e8f2ff;border:1.5px solid #6ca5df;
+ color:#104e88;box-shadow:0 2px 7px #1769aa18
+}
+.folder-btn:active{transform:scale(.97)}
+.folder-emoji{font-size:21px;line-height:1.2}
+.folder-info{min-width:0;width:100%}
+.folder-info strong{
+ display:block;font-size:9px;line-height:1.35;
+ overflow-wrap:anywhere
+}
+.folder-info small{font-size:8px;color:var(--muted)}
+.folder-admin{display:none;gap:3px}
+.admin-mode .folder-admin{
+ display:flex;position:absolute;top:2px;right:2px
+}
+.folder-admin button{
+ border:0;border-radius:5px;padding:2px 3px;
+ background:#e2eaf4;font-size:9px
+}
 
-.products-panel{min-height:540px}
-.product-toolbar{padding:10px 12px;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
-.search{width:100%;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:white}
-.product-count{font-size:11px;color:var(--muted);white-space:nowrap}
-.product-grid{padding:11px;display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px}
-.product{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:white;min-width:0;transition:.15s;cursor:pointer}
+/* PRODUCTS */
+.products-panel{min-height:590px}
+.product-toolbar{
+ padding:9px 11px;display:flex;align-items:center;
+ gap:8px;border-bottom:1px solid var(--line);
+ background:#fbfcfe
+}
+.search{
+ width:100%;min-width:0;padding:10px 12px;
+ border:1px solid #d8e2ee;border-radius:8px;
+ outline:none;background:white;font-size:13px
+}
+.search:focus{border-color:#4a91d0;box-shadow:0 0 0 2px #1769aa18}
+.product-count{font-size:10px;color:var(--muted);white-space:nowrap}
+.product-grid{
+ padding:11px;display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(125px,1fr));
+ gap:10px;align-content:start
+}
+.product{
+ border:1px solid #e1e8f0;border-radius:10px;
+ overflow:hidden;background:#fff;min-width:0;
+ cursor:pointer;transition:.13s
+}
+.product:hover{border-color:#8bb8e2;box-shadow:0 3px 10px #123b7012}
 .product:active{transform:scale(.98)}
-.product-photo{width:100%;height:115px;object-fit:cover;display:block;background:#edf2f8}
-.no-photo{height:115px;background:#edf2f8;display:grid;place-items:center;font-size:35px}
-.pbody{padding:9px}
-.pname{font-size:13px;font-weight:750;line-height:1.4;min-height:36px;overflow-wrap:anywhere}
-.pprice{font-weight:900;color:var(--green);font-size:15px;margin-top:5px}
-.tap-hint{font-size:10px;color:var(--muted);margin-top:3px}
+.product-photo,.no-photo{
+ width:100%;height:112px;object-fit:cover;
+ display:block;background:#edf2f8
+}
+.no-photo{display:grid;place-items:center;font-size:34px}
+.pbody{padding:8px}
+.pname{
+ font-size:12px;font-weight:800;line-height:1.4;
+ min-height:34px;overflow-wrap:anywhere
+}
+.pprice{font-size:14px;font-weight:900;color:var(--green);margin-top:5px}
+.tap-hint{font-size:9px;color:#8a98a9;margin-top:3px}
 .manage-actions{display:none;gap:5px;margin-top:8px}
 .admin-mode .manage-actions{display:flex}
-.manage-actions button{flex:1;font-size:10px;padding:7px 3px}
-
-.btn{border:0;border-radius:8px;padding:9px 12px;font-weight:750}
-.primary{background:var(--blue2);color:white}
-.green{background:var(--green);color:white}
-.soft{background:#e8f1fb;color:var(--blue);border:1px solid #cbdced}
-.danger{background:#fff0f0;color:var(--red);border:1px solid #f1caca}
-.small-btn{padding:6px 9px;font-size:11px}
+.manage-actions button{flex:1;font-size:9px;padding:6px 3px}
 .add-product{display:none}
 .admin-mode .add-product{display:inline-block}
-.admin-hint{display:none;background:#fff8df;color:#795b00;padding:8px 12px;font-size:11px}
+.admin-hint{
+ display:none;background:#fff7df;color:#795b00;
+ padding:7px 11px;font-size:10px
+}
 .admin-mode .admin-hint{display:block}
 
-/* बिल सधैँ देखिने */
-.bill-panel{position:sticky;top:76px}
-.bill-body{padding:12px}
-.bill-items{max-height:38vh;overflow:auto}
-.cart-row{display:grid;grid-template-columns:1fr auto;gap:7px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
-.cart-name{font-size:13px;font-weight:800}
-.cart-detail{font-size:11px;color:var(--muted);margin-top:3px}
-.qty{display:flex;align-items:center;gap:5px}
-.qty button{width:29px;height:29px;border:1px solid var(--line);background:#edf4fb;color:var(--blue);border-radius:7px;font-weight:900}
-.qty strong{min-width:17px;text-align:center;font-size:12px}
-.remove{border:0;background:#fff0f0;color:var(--red);border-radius:6px;padding:6px 8px}
-.bill-total{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--line);font-weight:800}
-.bill-total strong{font-size:23px;color:var(--green)}
-.payment{background:#f3f7fc;padding:11px;border-radius:10px;margin-top:8px}
-.payment label{display:block;font-size:12px;font-weight:750;margin-bottom:6px}
-.payment input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font-size:17px}
-.change{background:#eaf8f0;border-radius:10px;padding:11px;margin-top:9px}
-.change small{font-size:11px;font-weight:700}
-.change strong{display:block;font-size:24px;color:var(--green)}
-.due{background:#fff0f0;color:var(--red);padding:9px;border-radius:8px;margin-top:8px;font-size:12px;font-weight:750}
-.notes-title{font-size:12px;font-weight:800;margin:14px 0 7px}
-.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.note-item{background:#fff;border:1px solid var(--line);border-radius:7px;text-align:center;padding:7px 3px}
-.note-item b{display:block;color:var(--green);font-size:16px}
-.note-item span{font-size:10px;color:var(--muted)}
-.bill-actions{display:flex;gap:7px;margin-top:12px}
-.bill-actions button{flex:1}
-.note-text{font-size:10px;color:var(--muted);margin-top:7px}
-.empty{padding:25px 12px;text-align:center;color:var(--muted);border:1px dashed #c6d3e2;border-radius:10px;margin:10px;font-size:13px}
-footer{text-align:center;color:#8492a3;font-size:10px;padding:16px}
+/* BUTTONS */
+.btn{border:0;border-radius:7px;padding:9px 11px;font-weight:800}
+.primary{background:var(--blue2);color:white}
+.green{background:var(--green);color:white}
+.soft{background:#eaf2fc;color:var(--blue);border:1px solid #cfdeef}
+.danger{background:#fff0f0;color:var(--red);border:1px solid #f1cccc}
+.small-btn{padding:6px 9px;font-size:10px}
 
-/* पुरानो मोबाइल कार्ट बटन अब प्रयोग हुँदैन */
-.mobile-cart-bar,.cart-overlay,.bill-close{display:none!important}
+/* LIVE BILL */
+.bill-panel{position:sticky;top:75px}
+.bill-panel .panel-head{background:#f9fbfe}
+.bill-body{padding:11px}
+.bill-items{max-height:34vh;overflow-y:auto}
+.cart-row{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;
+ gap:6px;padding:9px 0;
+ border-bottom:1px solid #edf0f4;align-items:center
+}
+.cart-name{font-size:12px;font-weight:850}
+.cart-detail{font-size:10px;color:var(--muted);margin-top:3px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{
+ width:27px;height:27px;border:1px solid #dce5ef;
+ background:#edf4fb;color:var(--blue);
+ border-radius:6px;font-weight:900;padding:0
+}
+.qty strong{min-width:16px;text-align:center;font-size:11px}
+.remove{
+ border:0;background:#fff0f0;color:var(--red);
+ border-radius:6px;padding:6px 7px
+}
+.bill-total{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:12px 0;
+ border-top:1px solid var(--line);font-weight:850
+}
+.bill-total strong{font-size:22px;color:var(--green)}
+.payment{
+ background:#f2f6fb;padding:10px;
+ border-radius:9px;margin-top:7px
+}
+.payment label{
+ display:block;font-size:11px;font-weight:800;margin-bottom:6px
+}
+.payment input{
+ width:100%;padding:10px;border:1px solid var(--line);
+ border-radius:7px;font-size:16px;background:white
+}
+.change{
+ background:#eaf8f0;border-radius:9px;
+ padding:9px;margin-top:8px
+}
+.change small{font-size:10px;font-weight:800}
+.change strong{display:block;font-size:22px;color:var(--green)}
+.due{
+ background:#fff0f0;color:var(--red);
+ padding:8px;border-radius:7px;margin-top:8px;
+ font-size:11px;font-weight:800
+}
+.notes-title{font-size:11px;font-weight:850;margin:12px 0 6px}
+.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.note-item{
+ background:white;border:1px solid var(--line);
+ border-radius:7px;text-align:center;padding:6px 3px
+}
+.note-item b{display:block;color:var(--green);font-size:14px}
+.note-item span{font-size:9px;color:var(--muted)}
+.bill-actions{display:flex;gap:7px;margin-top:11px}
+.bill-actions button{flex:1;font-size:11px}
+.note-text{font-size:9px;color:var(--muted);margin-top:7px;line-height:1.5}
+.empty{
+ padding:22px 10px;text-align:center;color:var(--muted);
+ border:1px dashed #c6d3e2;border-radius:9px;
+ margin:9px;font-size:12px
+}
+footer{text-align:center;color:#8492a3;font-size:10px;padding:14px}
 
-.modal{display:none;position:fixed;inset:0;background:#08182bbd;z-index:50;align-items:center;justify-content:center;padding:14px}
+/* MODALS */
+.modal{
+ display:none;position:fixed;inset:0;background:#08182bc7;
+ z-index:60;align-items:center;justify-content:center;padding:13px
+}
 .modal.show{display:flex}
-.dialog{width:min(440px,100%);max-height:92vh;overflow:auto;background:white;border-radius:15px;padding:17px}
-.dialog h3{margin:0 0 13px;font-size:17px}
-.dialog label{display:block;font-size:12px;font-weight:750;margin:11px 0 5px}
-.dialog input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px}
-.preview{width:100%;height:140px;object-fit:contain;background:#f1f5f9;border-radius:9px;margin-top:8px;display:none}
-.modal-actions{display:flex;gap:8px;margin-top:15px}
+.dialog{
+ width:min(440px,100%);max-height:92vh;overflow:auto;
+ background:white;border-radius:13px;padding:16px
+}
+.dialog h3{margin:0 0 12px;font-size:16px}
+.dialog label{display:block;font-size:11px;font-weight:800;margin:10px 0 5px}
+.dialog input{
+ width:100%;padding:10px;border:1px solid var(--line);
+ border-radius:7px
+}
+.preview{
+ width:100%;height:135px;object-fit:contain;
+ background:#f1f5f9;border-radius:8px;margin-top:8px;display:none
+}
+.modal-actions{display:flex;gap:8px;margin-top:14px}
 .modal-actions button{flex:1}
 .receipt{display:none}
 
-/* सानो कम्प्युटर र ट्याब्लेट */
+/* TABLET / MOBILE - FULL POS WORKSPACE CAN BE SWIPED */
 @media(max-width:1100px){
- main{padding:10px}
+ main{padding:9px}
  .pos-viewport{padding-bottom:5px}
  .pos-layout{
-  width:900px;
-  min-width:900px;
-  grid-template-columns:170px 390px 320px;
-  gap:10px;
+  width:1180px;min-width:1180px;
+  grid-template-columns:300px 500px 360px;
+  gap:10px
  }
- .folder-list{max-height:calc(100vh - 180px)}
- .products-panel{min-height:540px}
- .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .folder-list{max-height:calc(100dvh - 180px)}
  .bill-panel{position:static}
- .bill-items{max-height:32vh}
+ .bill-items{max-height:31vh}
+ .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
-/* मोबाइल */
+/* PHONE */
 @media(max-width:600px){
- header{padding:9px 11px}
- h1{font-size:15px}
- .subtitle{font-size:9px}
- .logo{width:37px;height:37px;font-size:22px}
+ header{padding:8px 10px}
+ .logo{width:36px;height:36px;font-size:21px;border-radius:9px}
+ h1{font-size:14px}
+ .subtitle{font-size:8px}
  .header-actions{gap:5px}
- .header-btn{padding:8px 9px;font-size:10px}
- main{padding:8px}
- .top-stats{gap:5px;margin-bottom:8px}
- .stat{flex:1;min-width:0;padding:6px 8px;border-radius:8px}
- .stat b{font-size:14px}
- .stat span{font-size:9px}
-
- /* तीनवटै प्यानल एउटै लाइनमा */
- .pos-viewport{
-  overflow-x:auto;
-  overflow-y:hidden;
-  width:100%;
-  border-radius:11px;
-  scroll-behavior:smooth;
-  touch-action:pan-x pan-y;
- }
+ .header-btn{font-size:9px;padding:8px 8px}
+ main{padding:7px}
+ .top-stats{gap:5px;margin-bottom:7px}
+ .stat{flex:1;min-width:0;padding:6px 8px}
+ .stat b{font-size:13px}
+ .stat span{font-size:8px}
+ .pos-viewport{border-radius:10px;touch-action:pan-x pan-y}
  .pos-layout{
-  width:900px;
-  min-width:900px;
-  grid-template-columns:170px 390px 320px;
-  gap:10px;
-  align-items:start;
+  width:1180px;min-width:1180px;
+  grid-template-columns:300px 500px 360px;
+  gap:10px
  }
- .panel{border-radius:11px}
- .panel-head{padding:10px}
- .panel-head h2{font-size:14px}
-
- /* फोल्डर प्यानल */
+ .panel{border-radius:10px}
+ .panel-head{min-height:45px;padding:8px 10px}
+ .panel-head h2{font-size:12px}
  .folder-list{
-  display:flex;
-  flex-direction:column;
-  max-height:calc(100dvh - 190px);
-  overflow-y:auto;
-  overflow-x:hidden;
-  padding:8px;
-  gap:6px;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  padding:8px;gap:6px;
+  max-height:calc(100dvh - 165px)
  }
- .folder-btn{
-  width:100%;
-  min-width:0;
-  min-height:55px;
-  padding:8px;
-  gap:6px;
- }
- .folder-emoji{font-size:20px;width:23px}
- .folder-info strong{font-size:11px}
- .folder-info small{font-size:9px}
- .folder-admin{flex-direction:column}
- .folder-admin button{padding:3px;font-size:10px}
-
- /* सामान प्यानल */
- .products-panel{min-height:540px}
- .product-toolbar{padding:8px;gap:6px}
- .search{padding:10px;font-size:13px}
- .product-count{font-size:10px}
- .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
- .product{border-radius:10px}
- .product-photo,.no-photo{height:125px}
- .pbody{padding:8px}
- .pname{font-size:12px;min-height:33px}
- .pprice{font-size:14px}
- .tap-hint{font-size:9px}
- .manage-actions button{font-size:9px}
-
- /* बिल प्यानल */
- .bill-panel{
-  display:block!important;
-  position:static;
-  width:320px;
-  max-height:none;
-  overflow:hidden;
-  box-shadow:none;
-  border-radius:11px;
- }
- .bill-panel .panel-head{position:static;background:white;padding:10px}
- .bill-panel .bill-body{padding:10px}
- .bill-items{max-height:30vh}
- .cart-row{padding:9px 0}
- .qty button{width:30px;height:30px}
- .bill-total{padding:10px 0}
+ .folder-btn{min-height:72px;padding:5px 2px}
+ .folder-emoji{font-size:20px}
+ .folder-info strong{font-size:9px}
+ .folder-info small{font-size:8px}
+ .product-toolbar{padding:8px}
+ .search{padding:9px;font-size:12px}
+ .product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px}
+ .product-photo,.no-photo{height:112px}
+ .pbody{padding:7px}
+ .pname{font-size:11px;min-height:31px}
+ .pprice{font-size:13px}
+ .bill-panel{width:360px;position:static}
+ .bill-body{padding:9px}
+ .bill-items{max-height:29vh}
+ .cart-row{padding:8px 0}
+ .qty button{width:28px;height:28px}
+ .bill-total{padding:9px 0}
  .bill-total strong{font-size:20px}
- .payment{padding:9px}
- .payment input{padding:10px;font-size:15px}
- .change{padding:9px}
- .change strong{font-size:21px}
- .notes-title{margin:10px 0 6px}
- .notes-grid{gap:4px}
- .note-item{padding:6px 2px}
- .note-item b{font-size:14px}
- .bill-actions button{font-size:11px;padding:9px 5px}
- footer{padding:10px 5px 18px}
+ .payment{padding:8px}
+ .payment input{padding:9px;font-size:15px}
+ .change{padding:8px}
+ .change strong{font-size:20px}
+ .notes-title{margin:9px 0 5px}
+ .note-item{padding:5px 2px}
+ .note-item b{font-size:13px}
+ .bill-actions button{font-size:10px;padding:9px 4px}
+ footer{padding:10px 4px 16px}
 }
 
 @media print{
  @page{size:80mm auto;margin:4mm}
  body *{visibility:hidden!important}
  #receipt,#receipt *{visibility:visible!important}
- #receipt{display:block!important;position:absolute;left:0;top:0;width:100%;font:12px Arial,sans-serif;color:#000}
+ #receipt{
+  display:block!important;position:absolute;left:0;top:0;
+  width:100%;font:12px Arial,sans-serif;color:#000
+ }
  .receipt-title{text-align:center;font-size:17px;font-weight:bold}
  .receipt-sub{text-align:center;margin:4px 0}
  .receipt table{width:100%;border-collapse:collapse;margin-top:10px}
- .receipt th,.receipt td{border-bottom:1px dashed #777;padding:5px 2px;text-align:left;font-size:11px}
+ .receipt th,.receipt td{
+  border-bottom:1px dashed #777;padding:5px 2px;
+  text-align:left;font-size:11px
+ }
  .right{text-align:right}
- .receipt-total{border-top:1px solid #000;margin-top:8px;padding-top:7px;font-weight:bold;line-height:1.8}
+ .receipt-total{
+  border-top:1px solid #000;margin-top:8px;
+  padding-top:7px;font-weight:bold;line-height:1.8
+ }
  .receipt-foot{text-align:center;margin-top:16px;font-size:11px}
 }
 </style>
@@ -283,7 +393,7 @@ footer{text-align:center;color:#8492a3;font-size:10px;padding:16px}
    <div class="logo">🛍️</div>
    <div>
     <h1>पदम तुलसी आशिका पसल</h1>
-    <div class="subtitle">Professional Touch POS · Billing System</div>
+    <div class="subtitle">PROFESSIONAL TOUCH POS · BILLING SYSTEM</div>
    </div>
   </div>
   <div class="header-actions">
@@ -302,10 +412,11 @@ footer{text-align:center;color:#8492a3;font-size:10px;padding:16px}
 
  <div class="pos-viewport">
   <div class="pos-layout">
+
    <section class="panel folder-panel">
     <div class="panel-head">
-     <h2>📁 सामानका फोल्डर</h2>
-     <button class="btn soft small-btn add-product" id="addFolderBtn">＋</button>
+     <h2>▦ सामानका फोल्डर</h2>
+     <button class="btn soft small-btn add-product" id="addFolderBtn">＋ फोल्डर</button>
     </div>
     <div class="admin-hint">व्यवस्थापन मोड सक्रिय छ</div>
     <div class="folder-list" id="folderList"></div>
@@ -326,9 +437,7 @@ footer{text-align:center;color:#8492a3;font-size:10px;padding:16px}
    <section class="panel bill-panel" id="billPanel">
     <div class="panel-head">
      <h2>🧾 ग्राहकको बिल</h2>
-     <div style="display:flex;gap:6px">
-      <button class="btn danger small-btn" id="clearBillBtn">खाली</button>
-     </div>
+     <button class="btn danger small-btn" id="clearBillBtn">खाली गर्नुहोस्</button>
     </div>
     <div class="bill-body">
      <div id="cartItems" class="bill-items"></div>
@@ -362,6 +471,7 @@ footer{text-align:center;color:#8492a3;font-size:10px;padding:16px}
      <div class="note-text">नयाँ बिल थिच्दा हालको बिल खाली हुनेछ। प्रिन्ट गर्न पहिले पूरा रकम प्राप्त भएको हुनुपर्छ।</div>
     </div>
    </section>
+
   </div>
  </div>
 
@@ -529,7 +639,7 @@ function renderFolders(fs,ps){
      <button data-delete-folder="${f.id}" title="हटाउने">🗑️</button>
     </span>
    </div>`;
- }).join(""):'<div class="empty">फोल्डर छैन।</div>';
+ }).join(""):'<div class="empty" style="grid-column:1/-1">फोल्डर छैन।</div>';
 }
 
 function renderProducts(fs,ps){
@@ -946,3 +1056,4 @@ document.addEventListener("keydown",e=>{
 </script>
 </body>
 </html>
+ 
