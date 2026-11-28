@@ -1,1059 +1,268 @@
-
+ 
 <!DOCTYPE html>
 <html lang="ne">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#123b70">
-<title>पदम तुलसी आशिका पसल | POS</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Padam Tulsi Aashika Pasal | POS</title>
 <style>
-:root{
- --blue:#123b70;
- --blue2:#1769aa;
- --blue3:#eaf3ff;
- --bg:#eef2f7;
- --white:#fff;
- --ink:#172638;
- --muted:#718096;
- --line:#dce5ef;
- --green:#159653;
- --red:#d33c3c;
- --shadow:0 2px 10px rgba(25,55,90,.07);
-}
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--ink);
- font-family:system-ui,"Noto Sans Devanagari",sans-serif
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f8;color:#252b35}
+button{cursor:pointer;font:inherit}
+.topbar{height:62px;background:#fff;border-bottom:1px solid #e5e8ed;display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:10px}
+.brand{font-size:19px;font-weight:800;color:#174b42}
+.brand small{display:block;font-size:10px;color:#89919d;font-weight:500;margin-top:3px}
+.topright{display:flex;align-items:center;gap:10px}
+.status{background:#e6f5ed;color:#198754;padding:7px 12px;border-radius:7px;font-size:12px}
+.clock{font-size:12px;color:#697386}
+.layout{display:grid;grid-template-columns:190px minmax(300px,1fr) 330px;height:calc(100vh - 62px);min-height:550px}
+.categories{background:#fff;border-right:1px solid #e6e9ef;padding:16px 10px;overflow:auto}
+.section-title{font-size:12px;color:#8b94a2;font-weight:bold;padding:8px 10px}
+.cat{width:100%;border:0;background:white;text-align:left;padding:14px 12px;margin:3px 0;border-radius:8px;color:#424b58;font-size:13px;display:flex;align-items:center;gap:10px}
+.cat.active{background:#e7f3ef;color:#126b52;font-weight:bold}
+.cat:hover{background:#f0f5f3}
+.cat-icon{font-size:20px;width:25px;text-align:center}
+.products-area{padding:18px;overflow:auto}
+.product-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.product-header h2{font-size:19px;margin:0}
+.search{width:220px;max-width:55%;border:1px solid #e1e5eb;border-radius:8px;padding:11px;background:#fff;outline:none}
+.search:focus{border-color:#20836b}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.product{background:white;border:1px solid #e9edf1;border-radius:11px;overflow:hidden;cursor:pointer;transition:.15s;min-width:0}
+.product:hover{border-color:#268b70;transform:translateY(-2px)}
+.product:active{transform:scale(.97)}
+.product img{width:100%;height:112px;object-fit:cover;background:#edf0f2}
+.pinfo{padding:10px}
+.pname{font-size:13px;font-weight:600;min-height:32px}
+.price{color:#168064;font-weight:bold;font-size:14px;margin-top:6px}
+.addhint{font-size:10px;color:#9aa2ad;margin-top:5px}
+.cart{background:#fff;border-left:1px solid #e5e8ed;display:flex;flex-direction:column;min-width:0}
+.cart-head{padding:17px;border-bottom:1px solid #edf0f3}
+.cart-head h2{font-size:18px;margin:0 0 7px}
+.order-no{font-size:12px;color:#9098a4}
+.cart-items{padding:12px 15px;overflow:auto;flex:1}
+.empty{text-align:center;color:#9ba3ae;padding:65px 10px;font-size:13px}
+.empty div{font-size:42px;margin-bottom:10px}
+.cart-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid #edf0f3}
+.item-name{font-size:13px;font-weight:600}
+.item-price{font-size:12px;color:#168064;margin-top:5px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:27px;height:27px;border:1px solid #e0e5e9;background:white;border-radius:6px}
+.qty span{font-size:13px;font-weight:bold;min-width:12px;text-align:center}
+.cart-bottom{padding:16px;border-top:1px solid #e8ebef}
+.summary{display:flex;justify-content:space-between;font-size:13px;margin:9px 0;color:#626b77}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:bold;margin:17px 0}
+.checkout{width:100%;padding:14px;border:0;border-radius:8px;background:#14785d;color:white;font-weight:bold}
+.checkout:hover{background:#0e624b}
+.clear{width:100%;padding:10px;border:0;background:white;color:#c34b4b;font-size:12px;margin-top:6px}
+.mobile-cart{display:none}
+@media(max-width:1050px){
+.layout{grid-template-columns:155px minmax(250px,1fr) 285px}
+.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-button,input{font:inherit}
-button{cursor:pointer}
-
-/* TOP HEADER */
-header{
- background:linear-gradient(110deg,#102d55,#145c9b);
- color:white;padding:11px 18px;
- position:sticky;top:0;z-index:30;
- box-shadow:0 3px 14px #102d5530
+@media(max-width:700px){
+.topbar{height:55px;padding:0 11px}
+.brand{font-size:15px}
+.clock{display:none}
+.layout{height:calc(100dvh - 55px);min-height:0;display:flex;flex-direction:column}
+.categories{height:70px;min-height:70px;border-right:0;border-bottom:1px solid #e6e9ef;display:flex;align-items:center;gap:5px;padding:7px;overflow-x:auto}
+.section-title{display:none}
+.cat{width:auto;min-width:max-content;padding:10px;border:1px solid #edf0f3;margin:0;font-size:11px;gap:5px}
+.cat-icon{font-size:17px;width:auto}
+.products-area{flex:1;min-height:0;padding:12px;overflow:auto}
+.product-header{margin-bottom:12px}
+.product-header h2{font-size:16px}
+.search{width:145px;font-size:12px;padding:9px}
+.product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.product img{height:90px}
+.pinfo{padding:7px}
+.pname{font-size:11px;min-height:28px}
+.price{font-size:12px}
+.addhint{display:none}
+.cart{display:none;position:fixed;z-index:10;left:0;right:0;bottom:0;height:78vh;border-radius:16px 16px 0 0;box-shadow:0 -5px 30px #0002;border:0}
+.cart.open{display:flex}
+.cart-head{padding:13px 16px}
+.cart-items{padding:8px 16px}
+.cart-bottom{padding:12px 16px}
+.mobile-cart{display:flex;position:fixed;bottom:10px;left:10px;right:10px;background:#126f55;color:white;padding:13px 16px;border-radius:10px;justify-content:space-between;align-items:center;box-shadow:0 3px 12px #0002;border:0;font-weight:bold}
 }
-.head{
- max-width:1800px;margin:auto;
- display:flex;align-items:center;
- justify-content:space-between;gap:15px
-}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.logo{
- width:45px;height:45px;flex-shrink:0;
- display:grid;place-items:center;
- background:#ffffff20;border:1px solid #ffffff30;
- border-radius:12px;font-size:26px
-}
-h1{font-size:19px;margin:0;font-weight:850}
-.subtitle{font-size:10px;opacity:.85;margin-top:3px;letter-spacing:.3px}
-.header-actions{display:flex;align-items:center;gap:8px}
-.header-btn{
- border:1px solid #ffffff55;background:#ffffff17;
- color:white;border-radius:8px;padding:9px 13px;
- font-size:12px;font-weight:800
-}
-.header-btn.active{background:white;color:var(--blue)}
-
-/* MAIN */
-main{max-width:1800px;margin:auto;padding:13px 14px}
-.top-stats{
- display:flex;gap:9px;flex-wrap:wrap;margin-bottom:11px
-}
-.stat{
- background:white;border:1px solid var(--line);
- border-radius:9px;padding:7px 13px;min-width:105px;
- box-shadow:var(--shadow)
-}
-.stat b{display:block;color:var(--blue);font-size:16px}
-.stat span{font-size:10px;color:var(--muted)}
-
-/* FOODICS STYLE WORKSPACE */
-.pos-viewport{
- width:100%;overflow-x:auto;overflow-y:hidden;
- -webkit-overflow-scrolling:touch;
- scrollbar-width:thin;
- scrollbar-color:#9bb4d0 #e4ebf3;
- border-radius:13px
-}
-.pos-layout{
- display:grid;
- grid-template-columns:300px minmax(400px,1fr) 360px;
- gap:11px;align-items:start;width:100%;
-}
-.panel{
- background:white;border:1px solid var(--line);
- border-radius:12px;overflow:hidden;min-width:0;
- box-shadow:var(--shadow)
-}
-.panel-head{
- min-height:49px;padding:10px 12px;
- border-bottom:1px solid var(--line);
- display:flex;align-items:center;
- justify-content:space-between;gap:8px;
- background:#fff
-}
-.panel-head h2{font-size:14px;margin:0;font-weight:850}
-
-/* FOLDER PANEL - FIVE PER ROW */
-.folder-panel{min-height:590px}
-.folder-list{
- padding:10px;
- display:grid;
- grid-template-columns:repeat(5,minmax(0,1fr));
- gap:7px;
- max-height:calc(100vh - 180px);
- overflow-y:auto;
- align-content:start
-}
-.folder-btn{
- min-width:0;min-height:76px;
- display:flex;flex-direction:column;
- align-items:center;justify-content:center;
- gap:4px;text-align:center;
- border:1px solid #e5ebf3;
- background:#f7f9fc;border-radius:9px;
- padding:6px 3px;color:var(--ink);
- position:relative
-}
-.folder-btn.selected{
- background:#e8f2ff;border:1.5px solid #6ca5df;
- color:#104e88;box-shadow:0 2px 7px #1769aa18
-}
-.folder-btn:active{transform:scale(.97)}
-.folder-emoji{font-size:21px;line-height:1.2}
-.folder-info{min-width:0;width:100%}
-.folder-info strong{
- display:block;font-size:9px;line-height:1.35;
- overflow-wrap:anywhere
-}
-.folder-info small{font-size:8px;color:var(--muted)}
-.folder-admin{display:none;gap:3px}
-.admin-mode .folder-admin{
- display:flex;position:absolute;top:2px;right:2px
-}
-.folder-admin button{
- border:0;border-radius:5px;padding:2px 3px;
- background:#e2eaf4;font-size:9px
-}
-
-/* PRODUCTS */
-.products-panel{min-height:590px}
-.product-toolbar{
- padding:9px 11px;display:flex;align-items:center;
- gap:8px;border-bottom:1px solid var(--line);
- background:#fbfcfe
-}
-.search{
- width:100%;min-width:0;padding:10px 12px;
- border:1px solid #d8e2ee;border-radius:8px;
- outline:none;background:white;font-size:13px
-}
-.search:focus{border-color:#4a91d0;box-shadow:0 0 0 2px #1769aa18}
-.product-count{font-size:10px;color:var(--muted);white-space:nowrap}
-.product-grid{
- padding:11px;display:grid;
- grid-template-columns:repeat(auto-fill,minmax(125px,1fr));
- gap:10px;align-content:start
-}
-.product{
- border:1px solid #e1e8f0;border-radius:10px;
- overflow:hidden;background:#fff;min-width:0;
- cursor:pointer;transition:.13s
-}
-.product:hover{border-color:#8bb8e2;box-shadow:0 3px 10px #123b7012}
-.product:active{transform:scale(.98)}
-.product-photo,.no-photo{
- width:100%;height:112px;object-fit:cover;
- display:block;background:#edf2f8
-}
-.no-photo{display:grid;place-items:center;font-size:34px}
-.pbody{padding:8px}
-.pname{
- font-size:12px;font-weight:800;line-height:1.4;
- min-height:34px;overflow-wrap:anywhere
-}
-.pprice{font-size:14px;font-weight:900;color:var(--green);margin-top:5px}
-.tap-hint{font-size:9px;color:#8a98a9;margin-top:3px}
-.manage-actions{display:none;gap:5px;margin-top:8px}
-.admin-mode .manage-actions{display:flex}
-.manage-actions button{flex:1;font-size:9px;padding:6px 3px}
-.add-product{display:none}
-.admin-mode .add-product{display:inline-block}
-.admin-hint{
- display:none;background:#fff7df;color:#795b00;
- padding:7px 11px;font-size:10px
-}
-.admin-mode .admin-hint{display:block}
-
-/* BUTTONS */
-.btn{border:0;border-radius:7px;padding:9px 11px;font-weight:800}
-.primary{background:var(--blue2);color:white}
-.green{background:var(--green);color:white}
-.soft{background:#eaf2fc;color:var(--blue);border:1px solid #cfdeef}
-.danger{background:#fff0f0;color:var(--red);border:1px solid #f1cccc}
-.small-btn{padding:6px 9px;font-size:10px}
-
-/* LIVE BILL */
-.bill-panel{position:sticky;top:75px}
-.bill-panel .panel-head{background:#f9fbfe}
-.bill-body{padding:11px}
-.bill-items{max-height:34vh;overflow-y:auto}
-.cart-row{
- display:grid;grid-template-columns:minmax(0,1fr) auto;
- gap:6px;padding:9px 0;
- border-bottom:1px solid #edf0f4;align-items:center
-}
-.cart-name{font-size:12px;font-weight:850}
-.cart-detail{font-size:10px;color:var(--muted);margin-top:3px}
-.qty{display:flex;align-items:center;gap:4px}
-.qty button{
- width:27px;height:27px;border:1px solid #dce5ef;
- background:#edf4fb;color:var(--blue);
- border-radius:6px;font-weight:900;padding:0
-}
-.qty strong{min-width:16px;text-align:center;font-size:11px}
-.remove{
- border:0;background:#fff0f0;color:var(--red);
- border-radius:6px;padding:6px 7px
-}
-.bill-total{
- display:flex;justify-content:space-between;
- align-items:center;padding:12px 0;
- border-top:1px solid var(--line);font-weight:850
-}
-.bill-total strong{font-size:22px;color:var(--green)}
-.payment{
- background:#f2f6fb;padding:10px;
- border-radius:9px;margin-top:7px
-}
-.payment label{
- display:block;font-size:11px;font-weight:800;margin-bottom:6px
-}
-.payment input{
- width:100%;padding:10px;border:1px solid var(--line);
- border-radius:7px;font-size:16px;background:white
-}
-.change{
- background:#eaf8f0;border-radius:9px;
- padding:9px;margin-top:8px
-}
-.change small{font-size:10px;font-weight:800}
-.change strong{display:block;font-size:22px;color:var(--green)}
-.due{
- background:#fff0f0;color:var(--red);
- padding:8px;border-radius:7px;margin-top:8px;
- font-size:11px;font-weight:800
-}
-.notes-title{font-size:11px;font-weight:850;margin:12px 0 6px}
-.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.note-item{
- background:white;border:1px solid var(--line);
- border-radius:7px;text-align:center;padding:6px 3px
-}
-.note-item b{display:block;color:var(--green);font-size:14px}
-.note-item span{font-size:9px;color:var(--muted)}
-.bill-actions{display:flex;gap:7px;margin-top:11px}
-.bill-actions button{flex:1;font-size:11px}
-.note-text{font-size:9px;color:var(--muted);margin-top:7px;line-height:1.5}
-.empty{
- padding:22px 10px;text-align:center;color:var(--muted);
- border:1px dashed #c6d3e2;border-radius:9px;
- margin:9px;font-size:12px
-}
-footer{text-align:center;color:#8492a3;font-size:10px;padding:14px}
-
-/* MODALS */
-.modal{
- display:none;position:fixed;inset:0;background:#08182bc7;
- z-index:60;align-items:center;justify-content:center;padding:13px
-}
-.modal.show{display:flex}
-.dialog{
- width:min(440px,100%);max-height:92vh;overflow:auto;
- background:white;border-radius:13px;padding:16px
-}
-.dialog h3{margin:0 0 12px;font-size:16px}
-.dialog label{display:block;font-size:11px;font-weight:800;margin:10px 0 5px}
-.dialog input{
- width:100%;padding:10px;border:1px solid var(--line);
- border-radius:7px
-}
-.preview{
- width:100%;height:135px;object-fit:contain;
- background:#f1f5f9;border-radius:8px;margin-top:8px;display:none
-}
-.modal-actions{display:flex;gap:8px;margin-top:14px}
-.modal-actions button{flex:1}
-.receipt{display:none}
-
-/* TABLET / MOBILE - FULL POS WORKSPACE CAN BE SWIPED */
-@media(max-width:1100px){
- main{padding:9px}
- .pos-viewport{padding-bottom:5px}
- .pos-layout{
-  width:1180px;min-width:1180px;
-  grid-template-columns:300px 500px 360px;
-  gap:10px
- }
- .folder-list{max-height:calc(100dvh - 180px)}
- .bill-panel{position:static}
- .bill-items{max-height:31vh}
- .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-
-/* PHONE */
-@media(max-width:600px){
- header{padding:8px 10px}
- .logo{width:36px;height:36px;font-size:21px;border-radius:9px}
- h1{font-size:14px}
- .subtitle{font-size:8px}
- .header-actions{gap:5px}
- .header-btn{font-size:9px;padding:8px 8px}
- main{padding:7px}
- .top-stats{gap:5px;margin-bottom:7px}
- .stat{flex:1;min-width:0;padding:6px 8px}
- .stat b{font-size:13px}
- .stat span{font-size:8px}
- .pos-viewport{border-radius:10px;touch-action:pan-x pan-y}
- .pos-layout{
-  width:1180px;min-width:1180px;
-  grid-template-columns:300px 500px 360px;
-  gap:10px
- }
- .panel{border-radius:10px}
- .panel-head{min-height:45px;padding:8px 10px}
- .panel-head h2{font-size:12px}
- .folder-list{
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  padding:8px;gap:6px;
-  max-height:calc(100dvh - 165px)
- }
- .folder-btn{min-height:72px;padding:5px 2px}
- .folder-emoji{font-size:20px}
- .folder-info strong{font-size:9px}
- .folder-info small{font-size:8px}
- .product-toolbar{padding:8px}
- .search{padding:9px;font-size:12px}
- .product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px}
- .product-photo,.no-photo{height:112px}
- .pbody{padding:7px}
- .pname{font-size:11px;min-height:31px}
- .pprice{font-size:13px}
- .bill-panel{width:360px;position:static}
- .bill-body{padding:9px}
- .bill-items{max-height:29vh}
- .cart-row{padding:8px 0}
- .qty button{width:28px;height:28px}
- .bill-total{padding:9px 0}
- .bill-total strong{font-size:20px}
- .payment{padding:8px}
- .payment input{padding:9px;font-size:15px}
- .change{padding:8px}
- .change strong{font-size:20px}
- .notes-title{margin:9px 0 5px}
- .note-item{padding:5px 2px}
- .note-item b{font-size:13px}
- .bill-actions button{font-size:10px;padding:9px 4px}
- footer{padding:10px 4px 16px}
-}
-
-@media print{
- @page{size:80mm auto;margin:4mm}
- body *{visibility:hidden!important}
- #receipt,#receipt *{visibility:visible!important}
- #receipt{
-  display:block!important;position:absolute;left:0;top:0;
-  width:100%;font:12px Arial,sans-serif;color:#000
- }
- .receipt-title{text-align:center;font-size:17px;font-weight:bold}
- .receipt-sub{text-align:center;margin:4px 0}
- .receipt table{width:100%;border-collapse:collapse;margin-top:10px}
- .receipt th,.receipt td{
-  border-bottom:1px dashed #777;padding:5px 2px;
-  text-align:left;font-size:11px
- }
- .right{text-align:right}
- .receipt-total{
-  border-top:1px solid #000;margin-top:8px;
-  padding-top:7px;font-weight:bold;line-height:1.8
- }
- .receipt-foot{text-align:center;margin-top:16px;font-size:11px}
+@media(max-width:380px){
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
-
 <body>
-<header>
- <div class="head">
+
+<header class="topbar">
   <div class="brand">
-   <div class="logo">🛍️</div>
-   <div>
-    <h1>पदम तुलसी आशिका पसल</h1>
-    <div class="subtitle">PROFESSIONAL TOUCH POS · BILLING SYSTEM</div>
-   </div>
+    PADAM TULSI AASHIKA PASAL
+    <small>POINT OF SALE SYSTEM</small>
   </div>
-  <div class="header-actions">
-   <button class="header-btn" id="adminBtn">⚙️ व्यवस्थापन</button>
-   <button class="header-btn" id="fullscreenBtn">⛶</button>
+  <div class="topright">
+    <span class="status">● Online</span>
+    <span class="clock" id="clock"></span>
   </div>
- </div>
 </header>
 
-<main>
- <div class="top-stats">
-  <div class="stat"><b id="folderCount">०</b><span>फोल्डर</span></div>
-  <div class="stat"><b id="productCount">०</b><span>जम्मा सामान</span></div>
-  <div class="stat"><b id="cartCount">०</b><span>बिलका थान</span></div>
- </div>
+<main class="layout">
+  <aside class="categories">
+    <div class="section-title">PRODUCT CATEGORIES</div>
+    <button class="cat active" onclick="selectCategory('all',this)"><span class="cat-icon">▦</span> सबै सामान</button>
+    <button class="cat" onclick="selectCategory('grocery',this)"><span class="cat-icon">🛒</span> किराना</button>
+    <button class="cat" onclick="selectCategory('drinks',this)"><span class="cat-icon">🥤</span> पेय पदार्थ</button>
+    <button class="cat" onclick="selectCategory('food',this)"><span class="cat-icon">🍜</span> खाद्य सामग्री</button>
+    <button class="cat" onclick="selectCategory('snacks',this)"><span class="cat-icon">🍪</span> खाजा</button>
+    <button class="cat" onclick="selectCategory('other',this)"><span class="cat-icon">📦</span> अन्य सामान</button>
+  </aside>
 
- <div class="pos-viewport">
-  <div class="pos-layout">
-
-   <section class="panel folder-panel">
-    <div class="panel-head">
-     <h2>▦ सामानका फोल्डर</h2>
-     <button class="btn soft small-btn add-product" id="addFolderBtn">＋ फोल्डर</button>
+  <section class="products-area">
+    <div class="product-header">
+      <h2 id="categoryTitle">सबै सामान</h2>
+      <input class="search" id="search" placeholder="🔍 सामान खोज्नुहोस्..." oninput="renderProducts()">
     </div>
-    <div class="admin-hint">व्यवस्थापन मोड सक्रिय छ</div>
-    <div class="folder-list" id="folderList"></div>
-   </section>
+    <div class="product-grid" id="products"></div>
+  </section>
 
-   <section class="panel products-panel">
-    <div class="panel-head">
-     <h2 id="productHeading">🛒 सामान छान्नुहोस्</h2>
-     <button class="btn primary small-btn add-product" id="addProductBtn">＋ सामान</button>
+  <aside class="cart" id="cart">
+    <div class="cart-head">
+      <h2>Current Order</h2>
+      <div class="order-no">Order #001 · Dine In</div>
     </div>
-    <div class="product-toolbar">
-     <input class="search" id="productSearch" placeholder="🔎 सामान खोज्नुहोस्...">
-     <span class="product-count" id="visibleCount"></span>
+    <div class="cart-items" id="cartItems">
+      <div class="empty"><div>🛍️</div>अहिलेसम्म सामान थपिएको छैन</div>
     </div>
-    <div id="productGrid" class="product-grid"></div>
-   </section>
-
-   <section class="panel bill-panel" id="billPanel">
-    <div class="panel-head">
-     <h2>🧾 ग्राहकको बिल</h2>
-     <button class="btn danger small-btn" id="clearBillBtn">खाली गर्नुहोस्</button>
+    <div class="cart-bottom">
+      <div class="summary"><span>Subtotal</span><b id="subtotal">Rs. 0</b></div>
+      <div class="summary"><span>Discount</span><b>Rs. 0</b></div>
+      <div class="total"><span>Total</span><span id="total">Rs. 0</span></div>
+      <button class="checkout" onclick="checkout()">CHARGE · भुक्तानी</button>
+      <button class="clear" onclick="clearCart()">Clear Order</button>
     </div>
-    <div class="bill-body">
-     <div id="cartItems" class="bill-items"></div>
-     <div id="cartEmpty" class="empty">सामान छान्न फोल्डरबाट सामानमा छुनुहोस्।</div>
-
-     <div class="bill-total">
-      <span>जम्मा रकम</span>
-      <strong id="grandTotal">रु. ०</strong>
-     </div>
-
-     <div class="payment">
-      <label for="cashReceived">💵 ग्राहकले दिएको रकम (रु.)</label>
-      <input id="cashReceived" type="number" min="0" step="1" placeholder="उदाहरण: १०००">
-     </div>
-
-     <div class="change">
-      <small>ग्राहकलाई फिर्ता दिनुपर्ने रकम</small>
-      <strong id="changeAmount">रु. ०</strong>
-      <div class="note-text" id="changeStatus">बिलमा सामान थप्नुहोस्।</div>
-     </div>
-     <div class="due" id="dueBox" style="display:none"></div>
-
-     <div class="notes-title">💴 फिर्ता दिने नोटको हिसाब</div>
-     <div class="notes-grid" id="notesGrid"></div>
-     <div class="note-text" id="noteRemainder"></div>
-
-     <div class="bill-actions">
-      <button class="btn primary" id="printBillBtn">🖨️ प्रिन्ट</button>
-      <button class="btn green" id="completeBillBtn">✓ नयाँ बिल</button>
-     </div>
-     <div class="note-text">नयाँ बिल थिच्दा हालको बिल खाली हुनेछ। प्रिन्ट गर्न पहिले पूरा रकम प्राप्त भएको हुनुपर्छ।</div>
-    </div>
-   </section>
-
-  </div>
- </div>
-
- <div class="note-text" style="padding:10px 2px">
-  सामान, फोल्डर र फोटो यही ब्राउजरको डिभाइसमा सुरक्षित हुन्छन्। ब्राउजरको डाटा मेटाउँदा हराउन सक्छ।
- </div>
+  </aside>
 </main>
 
-<footer>पदम तुलसी आशिका पसल · Professional POS System</footer>
-<div id="receipt" class="receipt"></div>
-
-<div class="modal" id="folderModal">
- <div class="dialog">
-  <h3 id="folderModalTitle">नयाँ फोल्डर</h3>
-  <label>फोल्डरको नाम</label>
-  <input id="folderName" maxlength="50" placeholder="जस्तै: किराना सामान">
-  <label>फोल्डरको चिन्ह</label>
-  <input id="folderEmoji" maxlength="4" value="📦">
-  <div class="modal-actions">
-   <button class="btn soft" data-close="folderModal">रद्द</button>
-   <button class="btn primary" id="saveFolderBtn">सुरक्षित</button>
-  </div>
- </div>
-</div>
-
-<div class="modal" id="productModal">
- <div class="dialog">
-  <h3 id="productModalTitle">नयाँ सामान</h3>
-  <label>सामानको नाम</label>
-  <input id="productName" maxlength="80" placeholder="जस्तै: चाउचाउ">
-  <label>मूल्य (रु.)</label>
-  <input id="productPrice" type="number" min="0" step="0.01" placeholder="जस्तै: २०">
-  <label>सामानको फोटो</label>
-  <input id="productPhoto" type="file" accept="image/*">
-  <img id="photoPreview" class="preview" alt="फोटो">
-  <div class="modal-actions">
-   <button class="btn soft" data-close="productModal">रद्द</button>
-   <button class="btn primary" id="saveProductBtn">सुरक्षित</button>
-  </div>
- </div>
-</div>
+<button class="mobile-cart" onclick="toggleCart()">
+  <span>🛒 View Order (<span id="cartCount">0</span>)</span>
+  <span id="mobileTotal">Rs. 0 →</span>
+</button>
 
 <script>
-"use strict";
-
-const DB_NAME="padam_tulsi_aashika_pos";
-const DB_VERSION=1;
-
-let db;
-let currentFolderId=null;
-let editingFolderId=null;
-let editingProductId=null;
-let selectedPhoto=null;
-let cart=[];
-let adminMode=false;
-
-const $=id=>document.getElementById(id);
-
-const defaults=[
- ["किराना सामान","🛒"],["पेय पदार्थ","🥤"],["खाद्य सामग्री","🍪"],
- ["कस्मेटिक्स","🧴"],["स्टेशनरी","📚"],["चामल तथा दाल","🍚"],
- ["घरायसी सामान","🏠"],["साबुन तथा सरसफाइ","🧼"],["दूध तथा डेरी","🥛"],
- ["मसला तथा तेल","🫙"],["बिस्कुट तथा मिठाई","🍬"],["नास्ता तथा चिप्स","🍟"],
- ["चिया तथा कफी","☕"],["बच्चाका सामान","🧸"],["कपडा","👕"],
- ["जुत्ता चप्पल","👟"],["प्लास्टिक सामान","🪣"],["पूजा सामग्री","🪔"],
- ["विद्युतीय सामान","🔌"],["अन्य सामान","📦"]
+const products = [
+ {id:1,name:"चामल",price:100,cat:"grocery",emoji:"🍚"},
+ {id:2,name:"दाल",price:150,cat:"grocery",emoji:"🫘"},
+ {id:3,name:"चिनी",price:100,cat:"grocery",emoji:"🍬"},
+ {id:4,name:"तेल",price:250,cat:"grocery",emoji:"🫗"},
+ {id:5,name:"पानी",price:25,cat:"drinks",emoji:"💧"},
+ {id:6,name:"कोकाकोला",price:60,cat:"drinks",emoji:"🥤"},
+ {id:7,name:"फ्यान्टा",price:60,cat:"drinks",emoji:"🧃"},
+ {id:8,name:"दूध",price:80,cat:"drinks",emoji:"🥛"},
+ {id:9,name:"चाउचाउ",price:25,cat:"food",emoji:"🍜"},
+ {id:10,name:"बिस्कुट",price:30,cat:"snacks",emoji:"🍪"},
+ {id:11,name:"चिप्स",price:50,cat:"snacks",emoji:"🍟"},
+ {id:12,name:"चकलेट",price:40,cat:"snacks",emoji:"🍫"},
+ {id:13,name:"साबुन",price:50,cat:"other",emoji:"🧼"},
+ {id:14,name:"टुथपेस्ट",price:100,cat:"other",emoji:"🪥"},
+ {id:15,name:"कफी",price:120,cat:"drinks",emoji:"☕"},
+ {id:16,name:"नुन",price:25,cat:"grocery",emoji:"🧂"}
 ];
 
-function nep(n){
- return Number(n||0).toLocaleString("ne-NP");
-}
-function money(n){
- return "रु. "+nep(n);
-}
-function escapeHTML(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+let selectedCategory="all";
+let cartItems={};
+
+const money=n=>"Rs. "+n.toLocaleString("en-IN");
+
+function renderProducts(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const list=products.filter(p=>
+ (selectedCategory==="all"||p.cat===selectedCategory)&&
+ p.name.toLowerCase().includes(query)
+ );
+ document.getElementById("products").innerHTML=list.map(p=>`
+ <div class="product" onclick="addProduct(${p.id})">
+   <img src="https://placehold.co/300x200/f0f3f2/245d4c?text=${encodeURIComponent(p.emoji)}" alt="${p.name}">
+   <div class="pinfo">
+     <div class="pname">${p.name}</div>
+     <div class="price">${money(p.price)}</div>
+     <div class="addhint">+ Add to order</div>
+   </div>
+ </div>`).join("");
 }
 
-function openDB(){
- return new Promise((resolve,reject)=>{
-  const req=indexedDB.open(DB_NAME,DB_VERSION);
-  req.onupgradeneeded=()=>{
-   const d=req.result;
-   if(!d.objectStoreNames.contains("folders")){
-    const s=d.createObjectStore("folders",{keyPath:"id",autoIncrement:true});
-    s.createIndex("name","name",{unique:false});
-   }
-   if(!d.objectStoreNames.contains("products")){
-    const s=d.createObjectStore("products",{keyPath:"id",autoIncrement:true});
-    s.createIndex("folderId","folderId",{unique:false});
-   }
-  };
-  req.onsuccess=()=>resolve(req.result);
-  req.onerror=()=>reject(req.error);
- });
-}
-function all(name){
- return new Promise((resolve,reject)=>{
-  const r=db.transaction(name).objectStore(name).getAll();
-  r.onsuccess=()=>resolve(r.result);
-  r.onerror=()=>reject(r.error);
- });
-}
-function add(name,obj){
- return new Promise((resolve,reject)=>{
-  const r=db.transaction(name,"readwrite").objectStore(name).add(obj);
-  r.onsuccess=()=>resolve(r.result);
-  r.onerror=()=>reject(r.error);
- });
-}
-function put(name,obj){
- return new Promise((resolve,reject)=>{
-  const r=db.transaction(name,"readwrite").objectStore(name).put(obj);
-  r.onsuccess=()=>resolve(r.result);
-  r.onerror=()=>reject(r.error);
- });
-}
-function del(name,id){
- return new Promise((resolve,reject)=>{
-  const r=db.transaction(name,"readwrite").objectStore(name).delete(id);
-  r.onsuccess=()=>resolve();
-  r.onerror=()=>reject(r.error);
- });
+function selectCategory(cat,btn){
+ selectedCategory=cat;
+ document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ const names={all:"सबै सामान",grocery:"किराना",drinks:"पेय पदार्थ",food:"खाद्य सामग्री",snacks:"खाजा",other:"अन्य सामान"};
+ document.getElementById("categoryTitle").textContent=names[cat];
+ renderProducts();
 }
 
-async function seed(){
- const fs=await all("folders");
- if(!fs.length){
-  for(const [name,emoji] of defaults){
-   await add("folders",{name,emoji,createdAt:Date.now()});
-  }
- }
-}
-
-async function refresh(){
- const [fs,ps]=await Promise.all([all("folders"),all("products")]);
-
- if(currentFolderId===null && fs.length)currentFolderId=fs[0].id;
- if(!fs.some(f=>f.id===currentFolderId)){
-  currentFolderId=fs.length?fs[0].id:null;
- }
-
- $("folderCount").textContent=nep(fs.length);
- $("productCount").textContent=nep(ps.length);
-
- renderFolders(fs,ps);
- renderProducts(fs,ps);
+function addProduct(id){
+ cartItems[id]=(cartItems[id]||0)+1;
  renderCart();
 }
 
-function renderFolders(fs,ps){
- $("folderList").innerHTML=fs.length?fs.map(f=>{
-  const count=ps.filter(p=>p.folderId===f.id).length;
-  return `
-   <div class="folder-btn ${f.id===currentFolderId?"selected":""}" data-folder="${f.id}">
-    <span class="folder-emoji">${escapeHTML(f.emoji||"📦")}</span>
-    <span class="folder-info">
-     <strong>${escapeHTML(f.name)}</strong>
-     <small>${nep(count)} सामान</small>
-    </span>
-    <span class="folder-admin">
-     <button data-edit-folder="${f.id}" title="सम्पादन">✏️</button>
-     <button data-delete-folder="${f.id}" title="हटाउने">🗑️</button>
-    </span>
-   </div>`;
- }).join(""):'<div class="empty" style="grid-column:1/-1">फोल्डर छैन।</div>';
-}
-
-function renderProducts(fs,ps){
- const folder=fs.find(f=>f.id===currentFolderId);
- $("productHeading").textContent=folder?
-  (folder.emoji||"📦")+" "+folder.name:"🛒 सामान छान्नुहोस्";
-
- const q=$("productSearch").value.trim().toLowerCase();
- const list=ps.filter(p=>
-  p.folderId===currentFolderId &&
-  String(p.name).toLowerCase().includes(q)
- );
-
- $("visibleCount").textContent=nep(list.length)+" सामान";
-
- $("productGrid").innerHTML=list.length?list.map(p=>`
-  <article class="product" data-product-card="${p.id}">
-   ${p.photo?
-    `<img class="product-photo" src="${p.photo}" alt="${escapeHTML(p.name)}">`:
-    `<div class="no-photo">📦</div>`}
-   <div class="pbody">
-    <div class="pname">${escapeHTML(p.name)}</div>
-    <div class="pprice">${money(p.price)}</div>
-    <div class="tap-hint">${adminMode?"व्यवस्थापन मोड":"＋ बिलमा थप्नुहोस्"}</div>
-    ${adminMode?`
-     <div class="manage-actions">
-      <button class="btn soft" data-edit-product="${p.id}">✏️ सम्पादन</button>
-      <button class="btn danger" data-delete-product="${p.id}">🗑️ हटाउने</button>
-     </div>`:""}
-   </div>
-  </article>
- `).join(""):'<div class="empty" style="grid-column:1/-1">यो फोल्डरमा सामान छैन।</div>';
+function changeQty(id,amount){
+ cartItems[id]=(cartItems[id]||0)+amount;
+ if(cartItems[id]<=0) delete cartItems[id];
+ renderCart();
 }
 
 function renderCart(){
- const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
- const paid=Math.max(0,Number($("cashReceived").value)||0);
- const change=Math.max(0,paid-total);
- const due=Math.max(0,total-paid);
- const count=cart.reduce((s,p)=>s+p.qty,0);
-
- $("cartCount").textContent=nep(count);
- $("grandTotal").textContent=money(total);
- $("cartEmpty").style.display=cart.length?"none":"block";
-
- $("cartItems").innerHTML=cart.map((p,i)=>`
-  <div class="cart-row">
-   <div>
-    <div class="cart-name">${escapeHTML(p.name)}</div>
-    <div class="cart-detail">${money(p.price)} × ${nep(p.qty)} = ${money(p.price*p.qty)}</div>
-   </div>
-   <div class="qty">
-    <button data-minus="${i}">−</button>
-    <strong>${nep(p.qty)}</strong>
-    <button data-plus="${i}">＋</button>
-    <button class="remove" data-remove="${i}">✕</button>
-   </div>
-  </div>
- `).join("");
-
- $("changeAmount").textContent=money(change);
-
- if(!cart.length){
-  $("changeStatus").textContent="बिलमा सामान थप्नुहोस्।";
- }else if(due>0){
-  $("changeStatus").textContent="ग्राहकबाट रकम लिन बाँकी छ।";
+ const entries=Object.entries(cartItems);
+ let total=0,count=0;
+ entries.forEach(([id,qty])=>{
+ const p=products.find(x=>x.id==id);
+ total+=p.price*qty;
+ count+=qty;
+ });
+ const area=document.getElementById("cartItems");
+ if(!entries.length){
+ area.innerHTML='<div class="empty"><div>🛍️</div>अहिलेसम्म सामान थपिएको छैन</div>';
  }else{
-  $("changeStatus").textContent="ग्राहकलाई फिर्ता दिनुपर्ने रकम।";
- }
-
- $("dueBox").style.display=due>0&&cart.length?"block":"none";
- $("dueBox").textContent="ग्राहकबाट लिन बाँकी: "+money(due);
-
- const notes=[1000,500,100,50,20,10];
- let remaining=Math.floor(change);
- $("notesGrid").innerHTML=notes.map(n=>{
-  const qty=Math.floor(remaining/n);
-  remaining-=qty*n;
-  return `<div class="note-item"><b>${nep(qty)}</b><span>रु. ${nep(n)}</span></div>`;
+ area.innerHTML=entries.map(([id,qty])=>{
+ const p=products.find(x=>x.id==id);
+ return `<div class="cart-item">
+ <div><div class="item-name">${p.name}</div><div class="item-price">${money(p.price*qty)}</div></div>
+ <div class="qty">
+ <button onclick="changeQty(${id},-1)">−</button>
+ <span>${qty}</span>
+ <button onclick="changeQty(${id},1)">+</button>
+ </div></div>`;
  }).join("");
-
- $("noteRemainder").textContent=remaining?
-  "१० रुपैयाँभन्दा कम बाँकी: "+money(remaining):"";
+ }
+ document.getElementById("subtotal").textContent=money(total);
+ document.getElementById("total").textContent=money(total);
+ document.getElementById("cartCount").textContent=count;
+ document.getElementById("mobileTotal").textContent=money(total)+" →";
 }
 
-function addToCart(p){
- if(adminMode)return;
- const old=cart.find(x=>x.productId===p.id);
- if(old)old.qty++;
- else cart.push({productId:p.id,name:p.name,price:Number(p.price),qty:1});
+function clearCart(){
+ if(confirm("सबै सामान हटाउने हो?")){
+ cartItems={};
  renderCart();
+ }
 }
 
-function openModal(id){$(id).classList.add("show")}
-function closeModal(id){$(id).classList.remove("show")}
-
-function resetProductForm(){
- editingProductId=null;
- selectedPhoto=null;
- $("productName").value="";
- $("productPrice").value="";
- $("productPhoto").value="";
- $("photoPreview").src="";
- $("photoPreview").style.display="none";
- $("productModalTitle").textContent="नयाँ सामान थप्नुहोस्";
+function checkout(){
+ if(!Object.keys(cartItems).length){
+ alert("पहिले सामान छान्नुहोस्।");
+ return;
+ }
+ alert("यो पहिलो डिजाइन परीक्षण संस्करण हो। भुक्तानी प्रणाली पछि थपिनेछ।");
 }
 
-function openNewProduct(){
- if(!adminMode)return;
- if(currentFolderId===null){
-  alert("पहिले फोल्डर छान्नुहोस्।");
-  return;
- }
- resetProductForm();
- openModal("productModal");
+function toggleCart(){
+ document.getElementById("cart").classList.toggle("open");
 }
 
-$("folderList").onclick=async e=>{
- const edit=e.target.closest("[data-edit-folder]");
- const remove=e.target.closest("[data-delete-folder]");
- const folder=e.target.closest("[data-folder]");
-
- if(edit){
-  if(!adminMode)return;
-  const id=Number(edit.dataset.editFolder);
-  const f=(await all("folders")).find(x=>x.id===id);
-  if(!f)return;
-  editingFolderId=id;
-  $("folderName").value=f.name;
-  $("folderEmoji").value=f.emoji||"📦";
-  $("folderModalTitle").textContent="फोल्डर सम्पादन";
-  openModal("folderModal");
-  return;
- }
-
- if(remove){
-  if(!adminMode)return;
-  const id=Number(remove.dataset.deleteFolder);
-  const f=(await all("folders")).find(x=>x.id===id);
-  if(!f)return;
-  if(!confirm("“"+f.name+"” र यसका सबै सामान हटाउने हो?"))return;
-
-  const ps=await all("products");
-  for(const p of ps.filter(x=>x.folderId===id)){
-   await del("products",p.id);
-   cart=cart.filter(c=>c.productId!==p.id);
-  }
-  await del("folders",id);
-  if(currentFolderId===id)currentFolderId=null;
-  await refresh();
-  return;
- }
-
- if(folder){
-  currentFolderId=Number(folder.dataset.folder);
-  $("productSearch").value="";
-  await refresh();
- }
-};
-
-$("productGrid").onclick=async e=>{
- const edit=e.target.closest("[data-edit-product]");
- const remove=e.target.closest("[data-delete-product]");
- const card=e.target.closest("[data-product-card]");
- if(!card)return;
-
- const id=Number(card.dataset.productCard);
- const p=(await all("products")).find(x=>x.id===id);
- if(!p)return;
-
- if(edit){
-  if(!adminMode)return;
-  editingProductId=p.id;
-  $("productName").value=p.name;
-  $("productPrice").value=p.price;
-  selectedPhoto=p.photo||null;
-  $("photoPreview").src=p.photo||"";
-  $("photoPreview").style.display=p.photo?"block":"none";
-  $("productPhoto").value="";
-  $("productModalTitle").textContent="सामान सम्पादन";
-  openModal("productModal");
-  return;
- }
-
- if(remove){
-  if(!adminMode)return;
-  if(!confirm("“"+p.name+"” सामान हटाउने हो?"))return;
-  await del("products",p.id);
-  cart=cart.filter(x=>x.productId!==p.id);
-  await refresh();
-  return;
- }
-
- if(!adminMode)addToCart(p);
-};
-
-$("adminBtn").onclick=()=>{
- adminMode=!adminMode;
- document.body.classList.toggle("admin-mode",adminMode);
- $("adminBtn").classList.toggle("active",adminMode);
- $("adminBtn").textContent=adminMode?"✓ व्यवस्थापन बन्द":"⚙️ व्यवस्थापन";
- renderProductsFromDB();
-};
-
-async function renderProductsFromDB(){
- const [fs,ps]=await Promise.all([all("folders"),all("products")]);
- renderFolders(fs,ps);
- renderProducts(fs,ps);
+function updateClock(){
+ document.getElementById("clock").textContent=new Date().toLocaleTimeString();
 }
-
-$("addFolderBtn").onclick=()=>{
- if(!adminMode)return;
- editingFolderId=null;
- $("folderName").value="";
- $("folderEmoji").value="📦";
- $("folderModalTitle").textContent="नयाँ फोल्डर";
- openModal("folderModal");
-};
-
-$("addProductBtn").onclick=openNewProduct;
-
-$("saveFolderBtn").onclick=async()=>{
- const name=$("folderName").value.trim();
- const emoji=$("folderEmoji").value.trim()||"📦";
- if(!name){alert("फोल्डरको नाम लेख्नुहोस्।");return;}
-
- if(editingFolderId){
-  const old=(await all("folders")).find(f=>f.id===editingFolderId);
-  if(!old)return;
-  await put("folders",{...old,name,emoji});
- }else{
-  const id=await add("folders",{name,emoji,createdAt:Date.now()});
-  currentFolderId=id;
- }
- editingFolderId=null;
- closeModal("folderModal");
- await refresh();
-};
-
-$("productPhoto").onchange=async e=>{
- const file=e.target.files[0];
- if(!file)return;
- if(!file.type.startsWith("image/")){
-  alert("फोटो फाइल छान्नुहोस्।");
-  e.target.value="";
-  return;
- }
- if(file.size>8*1024*1024){
-  alert("फोटो ८ MB भन्दा सानो छान्नुहोस्।");
-  e.target.value="";
-  return;
- }
- const data=await new Promise((resolve,reject)=>{
-  const r=new FileReader();
-  r.onload=()=>resolve(r.result);
-  r.onerror=reject;
-  r.readAsDataURL(file);
- });
- selectedPhoto=data;
- $("photoPreview").src=data;
- $("photoPreview").style.display="block";
-};
-
-$("saveProductBtn").onclick=async()=>{
- const name=$("productName").value.trim();
- const price=Number($("productPrice").value);
- if(!name){alert("सामानको नाम लेख्नुहोस्।");return;}
- if($("productPrice").value===""||!Number.isFinite(price)||price<0){
-  alert("सही मूल्य लेख्नुहोस्।");return;
- }
-
- let old=null;
- if(editingProductId)old=(await all("products")).find(p=>p.id===editingProductId);
-
- const photo=selectedPhoto||(old&&old.photo)||"";
- if(!photo){
-  alert("सामानको फोटो छान्नुहोस्।");
-  return;
- }
-
- const obj={
-  folderId:old?old.folderId:currentFolderId,
-  name,price,photo,updatedAt:Date.now()
- };
- if(old)obj.id=old.id;
-
- if(old)await put("products",obj);
- else await add("products",obj);
-
- if(old){
-  cart=cart.map(c=>c.productId===old.id?{...c,name,price}:c);
- }
-
- closeModal("productModal");
- resetProductForm();
- await refresh();
-};
-
-$("productSearch").oninput=renderProductsFromDB;
-$("cashReceived").oninput=renderCart;
-
-$("cartItems").onclick=e=>{
- const plus=e.target.closest("[data-plus]");
- const minus=e.target.closest("[data-minus]");
- const remove=e.target.closest("[data-remove]");
-
- if(plus)cart[Number(plus.dataset.plus)].qty++;
- if(minus){
-  const i=Number(minus.dataset.minus);
-  cart[i].qty--;
-  if(cart[i].qty<=0)cart.splice(i,1);
- }
- if(remove)cart.splice(Number(remove.dataset.remove),1);
- renderCart();
-};
-
-function clearBill(){
- cart=[];
- $("cashReceived").value="";
- $("receipt").innerHTML="";
- renderCart();
-}
-
-$("clearBillBtn").onclick=()=>{
- if(!cart.length&&!$("cashReceived").value)return;
- if(confirm("पूरै बिल खाली गर्ने हो?"))clearBill();
-};
-
-$("completeBillBtn").onclick=()=>{
- if(cart.length&&!confirm("हालको बिल सकिएर नयाँ बिल सुरु गर्ने हो?"))return;
- clearBill();
-};
-
-$("printBillBtn").onclick=()=>{
- const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
- const paid=Number($("cashReceived").value)||0;
- const change=paid-total;
-
- if(!cart.length){alert("पहिले सामान थप्नुहोस्।");return;}
- if(paid<total){alert("ग्राहकले दिएको रकम बिलभन्दा कम छ।");return;}
- if(!Number.isInteger(paid)){alert("नगद रकम पूरा रुपैयाँमा लेख्नुहोस्।");return;}
-
- const now=new Date();
- const date=now.toLocaleDateString("ne-NP");
- const time=now.toLocaleTimeString("ne-NP");
-
- const rows=cart.map(p=>`
-  <tr>
-   <td>${escapeHTML(p.name)}</td>
-   <td class="right">${nep(p.qty)}</td>
-   <td class="right">${nep(p.price)}</td>
-   <td class="right">${nep(p.price*p.qty)}</td>
-  </tr>
- `).join("");
-
- $("receipt").innerHTML=`
-  <div class="receipt-title">पदम तुलसी आशिका पसल</div>
-  <div class="receipt-sub">खरिद बिल</div>
-  <div>मिति: ${date}</div>
-  <div>समय: ${time}</div>
-  <table>
-   <thead><tr>
-    <th>सामान</th><th class="right">थान</th>
-    <th class="right">दर</th><th class="right">जम्मा</th>
-   </tr></thead>
-   <tbody>${rows}</tbody>
-  </table>
-  <div class="receipt-total">
-   <div>जम्मा: ${money(total)}</div>
-   <div>दिएको रकम: ${money(paid)}</div>
-   <div>फिर्ता: ${money(change)}</div>
-  </div>
-  <div class="receipt-foot">
-   धन्यवाद! फेरि आउनुहोला।<br>
-   पदम तुलसी आशिका पसल
-  </div>
- `;
- window.print();
-};
-
-$("fullscreenBtn").onclick=()=>{
- if(!document.fullscreenElement){
-  document.documentElement.requestFullscreen?.();
- }else{
-  document.exitFullscreen?.();
- }
-};
-
-document.querySelectorAll("[data-close]").forEach(b=>{
- b.onclick=()=>closeModal(b.dataset.close);
-});
-document.querySelectorAll(".modal").forEach(m=>{
- m.addEventListener("click",e=>{
-  if(e.target===m)closeModal(m.id);
- });
-});
-
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"){
-  document.querySelectorAll(".modal.show").forEach(m=>closeModal(m.id));
- }
-});
-
-(async()=>{
- try{
-  db=await openDB();
-  await seed();
-  await refresh();
- }catch(err){
-  console.error(err);
-  alert("डाटाबेस खोल्न समस्या भयो। Chrome ब्राउजरबाट साइट खोल्नुहोस्।");
- }
-})();
+setInterval(updateClock,1000);
+updateClock();
+renderProducts();
+renderCart();
 </script>
 </body>
 </html>
- 
